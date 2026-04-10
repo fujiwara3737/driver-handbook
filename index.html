@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外国人ドライバーハンドブック | Foreign Driver Handbook</title>
+<style>
+:root {
+  --primary: #1a5276;
+  --primary-light: #2980b9;
+  --accent: #e67e22;
+  --accent-light: #f39c12;
+  --success: #27ae60;
+  --warning: #f39c12;
+  --danger: #e74c3c;
+  --bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --text: #2c3e50;
+  --text-light: #7f8c8d;
+  --border: #dee2e6;
+  --km-accent: #cc0000;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Segoe UI', 'Noto Sans JP', 'Noto Sans Khmer', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+/* ===== HEADER ===== */
+.top-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff; padding: 0; position: sticky; top: 0; z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.header-main {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; max-width: 1400px; margin: 0 auto;
+}
+.header-title { font-size: 1.3rem; font-weight: 700; }
+.header-title small { font-size: 0.75rem; opacity: 0.8; display: block; }
+.header-controls { display: flex; gap: 8px; align-items: center; }
+.lang-btn {
+  padding: 6px 16px; border: 2px solid #fff; background: transparent;
+  color: #fff; border-radius: 20px; cursor: pointer; font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.lang-btn:hover, .lang-btn.active { background: #fff; color: var(--primary); }
+.mode-btn {
+  padding: 6px 16px; border: 2px solid var(--accent); background: var(--accent);
+  color: #fff; border-radius: 20px; cursor: pointer; font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.mode-btn:hover { background: var(--accent-light); border-color: var(--accent-light); }
+.mode-btn.active { background: #fff; color: var(--accent); }
+
+/* ===== NAV ===== */
+.nav-bar {
+  background: rgba(0,0,0,0.15); overflow-x: auto; white-space: nowrap;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.nav-bar::-webkit-scrollbar { display: none; }
+.nav-inner {
+  max-width: 1400px; margin: 0 auto; padding: 0 24px;
+  display: flex; gap: 0;
+}
+.nav-item {
+  padding: 10px 18px; color: rgba(255,255,255,0.7); cursor: pointer;
+  font-size: 0.85rem; border-bottom: 3px solid transparent;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.nav-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+.nav-item.active { color: #fff; border-bottom-color: var(--accent); font-weight: 600; }
+
+/* ===== LAYOUT ===== */
+.main-container { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card-bg); border-radius: 12px; padding: 28px;
+  margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border-left: 4px solid var(--primary);
+}
+.card.accent { border-left-color: var(--accent); }
+.card.success { border-left-color: var(--success); }
+.card.warning { border-left-color: var(--warning); }
+.card.danger { border-left-color: var(--danger); }
+.card h2 { font-size: 1.4rem; color: var(--primary); margin-bottom: 16px; }
+.card h3 { font-size: 1.1rem; color: var(--primary-light); margin: 16px 0 8px; }
+.card p, .card li { margin-bottom: 8px; }
+.card ul, .card ol { padding-left: 24px; }
+
+/* Bilingual display */
+.bi { margin-bottom: 16px; }
+.bi .ja { margin-bottom: 4px; }
+.bi .km { color: var(--km-accent); font-size: 0.95rem; }
+.km-only { display: none; }
+.ja-only { display: block; }
+
+/* lang-both: show everything (default) */
+body.lang-both .km-only { display: block; }
+body.lang-both .ja-only { display: block; }
+body.lang-both .bi .ja { display: block; }
+body.lang-both .bi .km { display: block; }
+
+/* lang-ja: Japanese only — hide Khmer */
+body.lang-ja .km-only { display: none; }
+body.lang-ja .ja-only { display: block; }
+body.lang-ja .bi .ja { display: block; }
+body.lang-ja .bi .km { display: none; }
+body.lang-ja .phrase-km { display: none; }
+body.lang-ja .info-table .km { display: none; }
+
+/* lang-km: Khmer only — hide Japanese */
+body.lang-km .km-only { display: block; }
+body.lang-km .ja-only { display: none; }
+body.lang-km .bi .ja { display: none; }
+body.lang-km .bi .km { display: block; }
+body.lang-km .phrase-context { display: none; }
+
+/* Mode: company or worker */
+.for-company { display: block; }
+.for-worker { display: block; }
+body.mode-company .for-worker { display: none; }
+body.mode-worker .for-company { display: none; }
+
+/* ===== TIMELINE ===== */
+.timeline { position: relative; padding-left: 40px; }
+.timeline::before {
+  content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+  width: 3px; background: var(--primary-light); border-radius: 2px;
+}
+.timeline-item { position: relative; margin-bottom: 28px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -33px; top: 4px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--primary); border: 3px solid var(--bg);
+}
+.timeline-item.done::before { background: var(--success); }
+.timeline-label {
+  font-size: 0.8rem; color: var(--accent); font-weight: 700;
+  text-transform: uppercase; margin-bottom: 4px;
+}
+
+/* ===== CHECKLIST ===== */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+}
+.checklist li:hover { background: #f0f7ff; }
+.checklist li .check-box {
+  width: 22px; height: 22px; border: 2px solid var(--border);
+  border-radius: 4px; flex-shrink: 0; display: flex;
+  align-items: center; justify-content: center; margin-top: 2px;
+  transition: all 0.2s;
+}
+.checklist li.checked .check-box {
+  background: var(--success); border-color: var(--success); color: #fff;
+}
+.checklist li.checked .check-box::after { content: '✓'; font-size: 14px; }
+.checklist li.checked .check-text { text-decoration: line-through; color: var(--text-light); }
+
+/* ===== PROGRESS BAR ===== */
+.progress-container { margin: 16px 0; }
+.progress-bar-bg {
+  height: 10px; background: #e9ecef; border-radius: 5px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--success), #2ecc71);
+  border-radius: 5px; transition: width 0.5s ease;
+}
+.progress-label { font-size: 0.85rem; color: var(--text-light); margin-top: 4px; }
+
+/* ===== TABLES ===== */
+.info-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.info-table th {
+  background: var(--primary); color: #fff; padding: 10px 14px;
+  text-align: left; font-size: 0.9rem;
+}
+.info-table td {
+  padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 0.9rem;
+}
+.info-table tr:hover td { background: #f0f7ff; }
+
+/* ===== TABS WITHIN SECTION ===== */
+.sub-tabs {
+  display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap;
+  -webkit-overflow-scrolling: touch;
+}
+.sub-tabs::-webkit-scrollbar { display: none; }
+.sub-tab {
+  padding: 8px 16px; background: #e9ecef; border: none; border-radius: 8px;
+  cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+}
+.sub-tab:hover { background: #d5dbdf; }
+.sub-tab.active { background: var(--primary); color: #fff; }
+.sub-content { display: none; }
+.sub-content.active { display: block; }
+
+/* ===== ALERT BOXES ===== */
+.alert {
+  padding: 16px 20px; border-radius: 8px; margin: 16px 0;
+  font-size: 0.9rem;
+}
+.alert-info { background: #ebf5fb; border-left: 4px solid var(--primary-light); }
+.alert-warning { background: #fef9e7; border-left: 4px solid var(--warning); }
+.alert-danger { background: #fdedec; border-left: 4px solid var(--danger); }
+.alert-success { background: #eafaf1; border-left: 4px solid var(--success); }
+.alert-title { font-weight: 700; margin-bottom: 4px; }
+
+/* ===== PHRASE CARD ===== */
+.phrase-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px; margin-bottom: 12px;
+}
+.phrase-ja { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.phrase-km { color: var(--km-accent); font-size: 1rem; margin-bottom: 4px; }
+.phrase-romaji { color: var(--text-light); font-size: 0.85rem; font-style: italic; }
+.phrase-context { color: var(--text-light); font-size: 0.8rem; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+
+/* ===== GRID ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+/* ===== TABLET (769px - 1024px) ===== */
+@media (max-width: 1024px) {
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .main-container { padding: 16px; }
+  .card { padding: 24px; }
+  .info-table { font-size: 0.85rem; }
+}
+
+/* ===== MOBILE (max 768px) ===== */
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .main-container { padding: 12px; }
+
+  /* Header: compact layout */
+  .header-main {
+    flex-direction: column; gap: 8px; padding: 10px 16px;
+  }
+  .header-title { font-size: 1.1rem; text-align: center; }
+  .header-title small { font-size: 0.65rem; }
+  .header-controls {
+    flex-wrap: wrap; justify-content: center; gap: 6px;
+  }
+  .lang-btn, .mode-btn {
+    padding: 5px 12px; font-size: 0.75rem;
+  }
+
+  /* Nav: scrollable horizontal tabs */
+  .nav-bar { -webkit-overflow-scrolling: touch; }
+  .nav-inner { padding: 0 12px; }
+  .nav-item {
+    padding: 8px 12px; font-size: 0.75rem;
+  }
+
+  /* Cards */
+  .card {
+    padding: 16px; margin-bottom: 12px; border-radius: 10px;
+  }
+  .card h2 { font-size: 1.2rem; margin-bottom: 12px; }
+  .card h3 { font-size: 1rem; }
+
+  /* Stats */
+  .stat-number { font-size: 2rem; }
+  .stat-label { font-size: 0.75rem; }
+
+  /* Tables: horizontal scroll */
+  .info-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .info-table th, .info-table td {
+    padding: 8px 10px; font-size: 0.8rem;
+  }
+
+  /* Timeline */
+  .timeline { padding-left: 30px; }
+  .timeline-item::before { left: -23px; width: 12px; height: 12px; }
+
+  /* Phrase cards */
+  .phrase-card { padding: 12px; }
+  .phrase-ja { font-size: 1rem; }
+  .phrase-km { font-size: 0.9rem; }
+
+  /* Sub tabs: scrollable */
+  .sub-tabs {
+    flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    gap: 6px; padding-bottom: 4px;
+  }
+  .sub-tab {
+    flex-shrink: 0; padding: 7px 12px; font-size: 0.78rem;
+  }
+
+  /* Checklist */
+  .checklist li { padding: 8px 8px; gap: 8px; font-size: 0.9rem; }
+
+  /* Emergency box */
+  .emergency-box { padding: 16px; }
+  .emergency-item { gap: 8px; padding: 6px 0; }
+  .emergency-icon { font-size: 1.2rem; }
+
+  /* FAQ */
+  .faq-q { font-size: 0.9rem; padding: 12px 0; }
+  .faq-a { font-size: 0.85rem; }
+  .search-box { padding: 10px 14px; font-size: 0.9rem; }
+
+  /* FAB: smaller on mobile */
+  .fab {
+    width: 48px; height: 48px; font-size: 1.2rem;
+    bottom: 16px; right: 16px;
+  }
+
+  /* Alert */
+  .alert { padding: 12px 14px; font-size: 0.85rem; }
+
+  /* Bilingual text */
+  .bi .km { font-size: 0.85rem; }
+}
+
+/* ===== SMALL MOBILE (max 400px) ===== */
+@media (max-width: 400px) {
+  .header-title { font-size: 0.95rem; }
+  .header-controls { gap: 4px; }
+  .lang-btn, .mode-btn {
+    padding: 4px 8px; font-size: 0.68rem;
+  }
+  .nav-item { padding: 6px 8px; font-size: 0.7rem; }
+  .card { padding: 12px; }
+  .card h2 { font-size: 1.05rem; }
+  .stat-number { font-size: 1.6rem; }
+  .grid-3 .card { padding: 10px; }
+  .phrase-ja { font-size: 0.95rem; }
+  .phrase-km { font-size: 0.85rem; }
+  .info-table th, .info-table td { padding: 6px 8px; font-size: 0.75rem; }
+
+  /* Stack mode buttons vertically */
+  .header-controls {
+    display: grid; grid-template-columns: repeat(3, 1fr); width: 100%;
+  }
+  .header-controls > span { display: none; }
+}
+
+/* ===== TOUCH IMPROVEMENTS ===== */
+@media (hover: none) and (pointer: coarse) {
+  .nav-item { padding: 12px 14px; min-height: 44px; }
+  .lang-btn, .mode-btn { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .sub-tab { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+  .checklist li { min-height: 48px; }
+  .faq-q { min-height: 48px; }
+  .fab { width: 52px; height: 52px; }
+}
+
+/* ===== iOS Safari fixes ===== */
+/* Prevent iOS text size adjust */
+html { -webkit-text-size-adjust: 100%; }
+/* iOS safe area (notch) */
+.top-header { padding-top: env(safe-area-inset-top, 0); }
+footer { padding-bottom: env(safe-area-inset-bottom, 0); }
+/* Fix iOS sticky header */
+.top-header { -webkit-sticky: sticky; position: -webkit-sticky; position: sticky; }
+/* Prevent iOS tap highlight flash */
+* { -webkit-tap-highlight-color: transparent; }
+/* iOS Safari: cursor:pointer required for click delegation to work */
+.lang-btn, .mode-btn, .sub-tab, .nav-item,
+.checklist li, .faq-item, .fab { cursor: pointer; }
+/* Smooth scroll for iOS */
+html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+/* ===== PRINT ===== */
+@media print {
+  .top-header { position: static; }
+  .section { display: block !important; page-break-before: always; }
+  .nav-bar, .header-controls { display: none; }
+}
+
+/* ===== ICON BADGES ===== */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 0.75rem; font-weight: 600;
+}
+.badge-company { background: #ebf5fb; color: var(--primary); }
+.badge-worker { background: #fef9e7; color: var(--accent); }
+.badge-both { background: #eafaf1; color: var(--success); }
+
+/* ===== EMERGENCY BOX ===== */
+.emergency-box {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: #fff; border-radius: 12px; padding: 24px; margin: 20px 0;
+}
+.emergency-box h3 { color: #fff; margin-bottom: 12px; font-size: 1.2rem; }
+.emergency-box a { color: #ffeaa7; }
+.emergency-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.emergency-item:last-child { border-bottom: none; }
+.emergency-icon { font-size: 1.5rem; }
+
+/* FAQ Accordion */
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  padding: 14px 0; cursor: pointer; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.faq-q::after { content: '▼'; font-size: 0.7rem; transition: transform 0.3s; }
+.faq-item.open .faq-q::after { transform: rotate(180deg); }
+.faq-a { padding: 0 0 14px; display: none; color: var(--text-light); }
+.faq-item.open .faq-a { display: block; }
+
+/* Search */
+.search-box {
+  width: 100%; padding: 12px 16px; border: 2px solid var(--border);
+  border-radius: 10px; font-size: 1rem; margin-bottom: 20px;
+  outline: none; transition: border-color 0.2s;
+}
+.search-box:focus { border-color: var(--primary-light); }
+
+/* Floating Action */
+.fab {
+  position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px;
+  border-radius: 50%; background: var(--accent); color: #fff; border: none;
+  font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s; z-index: 999;
+}
+.fab:hover { transform: scale(1.1); }
+
+/* Counter animation */
+.stat-number {
+  font-size: 2.5rem; font-weight: 800; color: var(--primary);
+  line-height: 1;
+}
+.stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 4px; }
+</style>
+</head>
+<body class="lang-both">
+
+<!-- ===== HEADER ===== -->
+<div class="top-header">
+  <div class="header-main">
+    <div class="header-title">
+      🚛 外国人ドライバーハンドブック
+      <small>សៀវភៅដៃអ្នកបើកបរបរទេស — Foreign Driver Handbook</small>
+    </div>
+    <div class="header-controls">
+      <button class="lang-btn active" data-lang="both">🇯🇵+🇰🇭</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="km">ខ្មែរ</button>
+      <span style="color:rgba(255,255,255,0.4)">|</span>
+      <button class="mode-btn active" data-mode="all">全体</button>
+      <button class="mode-btn" data-mode="company">企業向け</button>
+      <button class="mode-btn" data-mode="worker">本人向け</button>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-inner" id="mainNav">
+      <div class="nav-item active" data-section="home">🏠 ホーム</div>
+      <div class="nav-item" data-section="system">📋 制度概要</div>
+      <div class="nav-item" data-section="onboarding">🚀 受入れ準備</div>
+      <div class="nav-item" data-section="life">🏡 生活支援</div>
+      <div class="nav-item" data-section="work">🚛 職場定着</div>
+      <div class="nav-item" data-section="language">💬 言語サポート</div>
+      <div class="nav-item" data-section="rights">⚖️ 権利・義務</div>
+      <div class="nav-item" data-section="trouble">🆘 トラブル対応</div>
+      <div class="nav-item" data-section="checklist">✅ チェックリスト</div>
+      <div class="nav-item" data-section="faq">❓ FAQ</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-container">
+
+<!-- ===================== HOME ===================== -->
+<div class="section active" id="sec-home">
+  <div class="card" style="border-left-color: var(--accent); text-align: center; padding: 40px;">
+    <h2 style="font-size: 2rem; margin-bottom: 8px;">外国人ドライバーハンドブック</h2>
+    <p style="font-size: 1.3rem; color: var(--km-accent); margin-bottom: 16px;">សៀវភៅដៃអ្នកបើកបរបរទេស</p>
+    <p style="color: var(--text-light);">特定技能1号（トラック・バス） × カンボジア人材</p>
+    <p style="color: var(--text-light); font-size: 0.9rem;">ជំនាញជាក់លាក់ប្រភេទទី១ (ឡាន​ដឹក​ទំនិញ / ឡាន​ក្រុង) × បុគ្គលិកកម្ពុជា</p>
+  </div>
+
+  <div class="grid-3" style="margin-top: 20px;">
+    <div class="card" style="text-align: center;">
+      <div class="stat-number">24,500</div>
+      <div class="stat-label">人<br>5年間の受入れ上限<br><span style="color:var(--km-accent); font-size:0.8rem;">ចំនួនទទួលអតិបរមាក្នុង ៥ ឆ្នាំ</span></div>
+    </div>
+    <div class="card accent" style="text-align: center;">
+      <div class="stat-number" style="color:var(--accent);">3</div>
+      <div class="stat-label">区分<br>トラック・バス・タクシー<br><span style="color:var(--km-accent); font-size:0.8rem;">ឡានដឹកទំនិញ / ឡានក្រុង / តាក់ស៊ី</span></div>
+    </div>
+    <div class="card success" style="text-align: center;">
+      <div class="stat-number" style="color:var(--success);">2</div>
+      <div class="stat-label">対象読者<br>企業＋本人<br><span style="color:var(--km-accent); font-size:0.8rem;">ក្រុមហ៊ុន + បុគ្គលិក​ផ្ទាល់ខ្លួន</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>このマニュアルの使い方 / របៀបប្រើប្រាស់សៀវភៅណែនាំនេះ</h2>
+    <div class="bi">
+      <div class="ja">
+        <p>このマニュアルは<strong>受入れ企業</strong>と<strong>外国人ドライバー本人</strong>の両方が使えるよう設計されています。右上のボタンで表示を切替えられます。</p>
+        <ul>
+          <li>🏢 <strong>「企業向け」</strong> — 受入れ準備、法令遵守、定着支援のノウハウ</li>
+          <li>🧑 <strong>「本人向け」</strong> — 日本での生活・仕事・権利のガイド（クメール語併記）</li>
+          <li>📋 <strong>「全体」</strong> — すべてのコンテンツを表示</li>
+        </ul>
+      </div>
+      <div class="km">
+        <p>សៀវភៅណែនាំនេះត្រូវបានរចនាឡើងសម្រាប់ទាំង<strong>ក្រុមហ៊ុនទទួល</strong>និង<strong>អ្នកបើកបរបរទេសផ្ទាល់ខ្លួន</strong>។ អ្នកអាចប្តូរការបង្ហាញដោយប៊ូតុងនៅខាងស្តាំខាងលើ។</p>
+        <ul>
+          <li>🏢 <strong>「សម្រាប់ក្រុមហ៊ុន」</strong> — ការរៀបចំទទួល ការគោរពច្បាប់ ចំណេះដឹងសម្រាប់ការបន្តការងារ</li>
+          <li>🧑 <strong>「សម្រាប់បុគ្គលិក」</strong> — ការណែនាំអំពីការរស់នៅ ការងារ និងសិទ្ធិនៅជប៉ុន (ភាសាខ្មែរ)</li>
+          <li>📋 <strong>「ទាំងអស់」</strong> — បង្ហាញខ្លឹមសារទាំងអស់</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SYSTEM ===================== -->
+<div class="section" id="sec-system">
+  <div class="card">
+    <h2>📋 制度概要 / ទិដ្ឋភាពទូទៅនៃប្រព័ន្ធ</h2>
+    <div class="bi">
+      <div class="ja"><p>特定技能1号「自動車運送業」は、2024年3月の閣議決定により新設された在留資格です。深刻化するドライバー不足に対応するため、外国人材がトラック・バス・タクシーの運転手として日本で就労できる制度です。</p></div>
+      <div class="km"><p>ជំនាញជាក់លាក់ប្រភេទទី១ 「ការដឹកជញ្ជូនដោយរថយន្ត」 គឺជាឋានៈស្នាក់នៅដែលបានបង្កើតថ្មីតាមរយៈការសម្រេចចិត្តរបស់គណៈរដ្ឋមន្ត្រីក្នុងខែមីនា ឆ្នាំ ២០២៤។ ដើម្បីដោះស្រាយបញ្ហាកង្វះអ្នកបើកបរ ប្រព័ន្ធនេះអនុញ្ញាតឱ្យបុគ្គលិកបរទេសធ្វើការជាអ្នកបើកបរឡានដឹកទំនិញ ឡានក្រុង និងតាក់ស៊ីនៅជប៉ុន។</p></div>
+    </div>
+  </div>
+
+  <div class="card accent">
+    <h3>業務区分と要件 / ប្រភេទការងារ និងតម្រូវការ</h3>
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>区分 / ប្រភេទ</th>
+          <th>運転免許 / បណ្ណបើកបរ</th>
+          <th>日本語 / ភាសាជប៉ុន</th>
+          <th>準備期間 / រយៈពេលរៀបចំ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🚛 トラック<br>ឡានដឹកទំនិញ</td>
+          <td>第一種運転免許<br>បណ្ណបើកបរប្រភេទទី១</td>
+          <td>JLPT N4以上</td>
+          <td>最大6ヶ月<br>អតិបរមា ៦ ខែ</td>
+        </tr>
+        <tr>
+          <td>🚌 バス<br>ឡានក្រុង</td>
+          <td>第二種運転免許<br>បណ្ណបើកបរប្រភេទទី២</td>
+          <td>JLPT N3以上</td>
+          <td>最大1年<br>អតិបរមា ១ ឆ្នាំ</td>
+        </tr>
+        <tr>
+          <td>🚕 タクシー<br>តាក់ស៊ី</td>
+          <td>第二種運転免許<br>បណ្ណបើកបរប្រភេទទី២</td>
+          <td>JLPT N3以上</td>
+          <td>最大1年<br>អតិបរមា ១ ឆ្នាំ</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="for-company">
+    <div class="card">
+      <h3><span class="badge badge-company">企業向け</span> 受入れ企業の要件</h3>
+      <ul>
+        <li><strong>トラック運送業：</strong>全国貨物自動車運送適正化事業実施機関が認定する「安全性優良事業所（Gマーク）」を保有していること</li>
+        <li><strong>バス事業：</strong>旅客自動車運送事業の許可を受けていること。貸切バスの場合は安全性評価認定を取得していること</li>
+        <li><strong>協議会加入：</strong>自動車運送業分野特定技能協議会への加入が必須（2025年1月17日受付開始）</li>
+        <li><strong>登録支援機関：</strong>自社で支援が困難な場合、登録支援機関への委託が必要</li>
+        <li><strong>報酬要件：</strong>日本人と同等以上の報酬。最低賃金以上であることは当然として、同じ業務に従事する日本人と同等の待遇が必要</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="for-worker">
+    <div class="card success">
+      <h3><span class="badge badge-worker">本人向け</span> あなたが知っておくべきこと / អ្វីដែលអ្នកគួរដឹង</h3>
+      <div class="bi">
+        <div class="ja">
+          <ul>
+            <li><strong>在留期間：</strong>最大5年（1年・6ヶ月・4ヶ月ごとに更新）</li>
+            <li><strong>家族帯同：</strong>特定技能1号では認められていません</li>
+            <li><strong>転職：</strong>同じ分野内であれば転職が可能です</li>
+            <li><strong>特定技能2号：</strong>将来的に2号への移行が認められれば、在留期間の制限なし・家族帯同も可能になります</li>
+          </ul>
+        </div>
+        <div class="km">
+          <ul>
+            <li><strong>រយៈពេលស្នាក់នៅ:</strong> អតិបរមា ៥ ឆ្នាំ (ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ១ ឆ្នាំ / ៦ ខែ / ៤ ខែ)</li>
+            <li><strong>ការនាំគ្រួសារ:</strong> មិនត្រូវបានអនុញ្ញាតក្នុងជំនាញជាក់លាក់ប្រភេទទី១ទេ</li>
+            <li><strong>ការប្តូរការងារ:</strong> អ្នកអាចប្តូរការងារបានក្នុងវិស័យដូចគ្នា</li>
+            <li><strong>ជំនាញជាក់លាក់ប្រភេទទី២:</strong> ប្រសិនបើការផ្លាស់ប្តូរទៅប្រភេទទី២ត្រូវបានអនុញ្ញាត គ្មានដែនកំណត់រយៈពេលស្នាក់នៅ ហើយអាចនាំគ្រួសារបាន</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <div class="alert-title">📌 制度の最新情報 / ព័ត៌មានថ្មីៗអំពីប្រព័ន្ធ</div>
+    <div class="ja">制度は随時更新されます。最新情報は<a href="https://www.moj.go.jp/isa/policies/ssw/automobiletransportation.html" target="_blank">出入国在留管理庁</a>や<a href="https://www.mlit.go.jp/jidosha/jidosha_tk1_000038.html" target="_blank">国土交通省</a>の公式サイトをご確認ください。</div>
+    <div class="km" style="color:var(--km-accent);">ប្រព័ន្ធត្រូវបានធ្វើបច្ចុប្បន្នភាពជាប្រចាំ។ សូមពិនិត្យព័ត៌មានថ្មីៗពីគេហទំព័រផ្លូវការ។</div>
+  </div>
+</div>
+
+<!-- ===================== ONBOARDING ===================== -->
+<div class="section" id="sec-onboarding">
+  <div class="card">
+    <h2>🚀 受入れ準備と入国後フロー / ការរៀបចំទទួល និងដំណើរការបន្ទាប់ពីចូលប្រទេស</h2>
+  </div>
+
+  <div class="for-company">
+    <div class="card accent">
+      <h3><span class="badge badge-company">企業向け</span> 受入れ前タイムライン</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-label">6ヶ月前〜</div>
+          <strong>計画・準備フェーズ</strong>
+          <ul>
+            <li>受入れ人数・時期の決定</li>
+            <li>登録支援機関の選定・契約</li>
+            <li>Gマーク取得の確認（トラックの場合）</li>
+            <li>社内受入れ体制の整備（担当者の選任）</li>
+            <li>住居の確保（敷金・礼金は企業負担が望ましい）</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">3ヶ月前〜</div>
+          <strong>マッチング・手続きフェーズ</strong>
+          <ul>
+            <li>送出機関を通じた候補者の面接・選考</li>
+            <li>雇用契約の締結（母国語での説明必須）</li>
+            <li>在留資格認定証明書の申請</li>
+            <li>特定技能協議会への加入申請</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">1ヶ月前〜</div>
+          <strong>直前準備フェーズ</strong>
+          <ul>
+            <li>住居の最終整備（家具・家電・Wi-Fi）</li>
+            <li>生活オリエンテーション資料の準備</li>
+            <li>メンター・バディの選任</li>
+            <li>多言語の社内案内・マニュアルの準備</li>
+            <li>近隣住民への事前説明（必要に応じて）</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">入国後 1週目</div>
+          <strong>到着・初期セットアップ</strong>
+          <ul>
+            <li>空港出迎え・住居への案内</li>
+            <li>住民登録・在留カードの受取り</li>
+            <li>銀行口座の開設サポート</li>
+            <li>携帯電話・SIMの契約</li>
+            <li>生活オリエンテーションの実施</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">入国後 2〜4週目</div>
+          <strong>業務導入フェーズ</strong>
+          <ul>
+            <li>運転免許の切替え手続き（外免切替またはは新規取得）</li>
+            <li>新任運転者研修（座学＋実技）</li>
+            <li>社内ルール・安全教育</li>
+            <li>同乗研修の実施</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="for-worker">
+    <div class="card success">
+      <h3><span class="badge badge-worker">本人向け</span> 日本に来たらやること / អ្វីដែលត្រូវធ្វើពេលមកដល់ជប៉ុន</h3>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-label">1日目 / ថ្ងៃទី១</div>
+          <div class="bi">
+            <div class="ja"><strong>到着・住まいの確認</strong> — 会社の人が空港まで迎えに来ます。住む場所に案内してもらいましょう。</div>
+            <div class="km"><strong>មកដល់ / ពិនិត្យកន្លែងរស់នៅ</strong> — អ្នកក្រុមហ៊ុននឹងមកទទួលអ្នកនៅព្រលានយន្តហោះ។ គេនឹងនាំអ្នកទៅកន្លែងរស់នៅ។</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">1週間以内 / ក្នុង១សប្តាហ៍</div>
+          <div class="bi">
+            <div class="ja"><strong>大事な手続き</strong>
+              <ul>
+                <li>市役所で住民登録をする</li>
+                <li>在留カードを受け取る</li>
+                <li>銀行口座を作る</li>
+                <li>携帯電話を契約する</li>
+                <li>健康保険・年金の手続き</li>
+              </ul>
+            </div>
+            <div class="km"><strong>នីតិវិធីសំខាន់ៗ</strong>
+              <ul>
+                <li>ចុះឈ្មោះស្នាក់នៅនៅសាលាក្រុង</li>
+                <li>ទទួលកាតស្នាក់នៅ (在留カード)</li>
+                <li>បើកគណនីធនាគារ</li>
+                <li>ចុះកិច្ចសន្យាទូរស័ព្ទ</li>
+                <li>នីតិវិធីធានារ៉ាប់រងសុខភាព និងប្រាក់សោធន</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">2〜4週目 / សប្តាហ៍ទី ២-៤</div>
+          <div class="bi">
+            <div class="ja"><strong>仕事の準備</strong>
+              <ul>
+                <li>運転免許の取得・切替え</li>
+                <li>新任運転者研修を受ける</li>
+                <li>会社のルールを覚える</li>
+                <li>先輩ドライバーと一緒に走る（同乗研修）</li>
+              </ul>
+            </div>
+            <div class="km"><strong>ការរៀបចំការងារ</strong>
+              <ul>
+                <li>ទទួលបាន/ប្តូរបណ្ណបើកបរ</li>
+                <li>ទទួលការបណ្ដុះបណ្ដាលអ្នកបើកបរថ្មី</li>
+                <li>រៀនច្បាប់របស់ក្រុមហ៊ុន</li>
+                <li>បើកបរជាមួយអ្នកបើកបរជំនាញ (ការបណ្ដុះបណ្ដាលដោយជិះជាមួយ)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LIFE ===================== -->
+<div class="section" id="sec-life">
+  <div class="card">
+    <h2>🏡 生活支援ガイド / ការណែនាំអំពីជំនួយការរស់នៅ</h2>
+  </div>
+
+  <div class="for-company">
+    <div class="card">
+      <h3><span class="badge badge-company">企業向け</span> 義務的支援10項目</h3>
+      <p>登録支援機関に委託する場合でも、最終責任は受入れ企業にあります。以下の10項目は法定義務です。</p>
+      <table class="info-table">
+        <thead><tr><th>#</th><th>支援項目</th><th>ポイント</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>事前ガイダンス</td><td>労働条件・活動内容・入国手続を本人が理解する言語で説明</td></tr>
+          <tr><td>2</td><td>出入国時の送迎</td><td>空港〜住居（または事業所）間の送迎を実施</td></tr>
+          <tr><td>3</td><td>住居確保・生活必需品</td><td>住居の契約支援。連帯保証人が必要な場合は企業が対応</td></tr>
+          <tr><td>4</td><td>生活オリエンテーション</td><td>日本のルール・公共機関の利用方法・緊急連絡先等を説明</td></tr>
+          <tr><td>5</td><td>公的手続の同行</td><td>住民登録・社会保険・税金等の手続きに同行</td></tr>
+          <tr><td>6</td><td>日本語学習の機会提供</td><td>日本語教室の案内・学習教材の提供</td></tr>
+          <tr><td>7</td><td>相談・苦情対応</td><td>母国語で相談できる窓口の設置</td></tr>
+          <tr><td>8</td><td>日本人との交流促進</td><td>地域行事への参加機会・社内交流イベント</td></tr>
+          <tr><td>9</td><td>転職支援（非自発的離職時）</td><td>企業都合での離職の場合、次の就職先探しを支援</td></tr>
+          <tr><td>10</td><td>定期的な面談</td><td>3ヶ月に1回以上、本人と監督者への面談を実施</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="for-worker">
+    <div class="card success">
+      <h3><span class="badge badge-worker">本人向け</span> 日本での生活ガイド / ការណែនាំអំពីការរស់នៅក្នុងប្រទេសជប៉ុន</h3>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-tab="life-housing">🏠 住まい</button>
+        <button class="sub-tab" data-tab="life-money">💰 お金</button>
+        <button class="sub-tab" data-tab="life-health">🏥 健康・病院</button>
+        <button class="sub-tab" data-tab="life-daily">🛒 日常生活</button>
+        <button class="sub-tab" data-tab="life-culture">🎌 文化・マナー</button>
+      </div>
+
+      <div class="sub-content active" id="life-housing">
+        <div class="bi">
+          <div class="ja">
+            <h3>住まいのルール</h3>
+            <ul>
+              <li><strong>ゴミの分別：</strong>日本ではゴミの分別が非常に重要です。燃えるゴミ・燃えないゴミ・資源ゴミに分け、決められた曜日に出しましょう</li>
+              <li><strong>騒音：</strong>夜10時以降は大きな音を出さないようにしましょう</li>
+              <li><strong>靴：</strong>家に入る時は必ず靴を脱ぎます</li>
+              <li><strong>退去時：</strong>部屋をきれいにして返しましょう。敷金が戻ってくる可能性があります</li>
+            </ul>
+          </div>
+          <div class="km">
+            <h3>ច្បាប់អំពីកន្លែងរស់នៅ</h3>
+            <ul>
+              <li><strong>ការបែងចែកសំរាម:</strong> នៅជប៉ុន ការបែងចែកសំរាមគឺសំខាន់ណាស់។ ចែកជាសំរាមដែលអាចដុតបាន / មិនអាចដុតបាន / សំរាមកែឆ្នៃ ហើយយកចេញតាមថ្ងៃដែលបានកំណត់</li>
+              <li><strong>សំឡេងរំខាន:</strong> សូមកុំបង្កើតសំឡេងខ្លាំងបន្ទាប់ពីម៉ោង ១០ យប់</li>
+              <li><strong>ស្បែកជើង:</strong> ត្រូវដោះស្បែកជើងពេលចូលផ្ទះ</li>
+              <li><strong>ពេលចេញពីបន្ទប់:</strong> សម្អាតបន្ទប់ឱ្យស្អាតមុនពេលចាកចេញ។ អ្នកអាចទទួលប្រាក់កក់វិញ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-content" id="life-money">
+        <div class="bi">
+          <div class="ja">
+            <h3>お金の管理</h3>
+            <ul>
+              <li><strong>給与：</strong>毎月決まった日に銀行口座に振り込まれます。給与明細を必ず確認しましょう</li>
+              <li><strong>税金：</strong>所得税と住民税が給与から天引きされます</li>
+              <li><strong>社会保険料：</strong>健康保険・厚生年金・雇用保険が控除されます</li>
+              <li><strong>海外送金：</strong>銀行やWise、SBIレミットなどで母国に送金できます</li>
+              <li><strong>年金の脱退一時金：</strong>帰国時に申請可能です（2年以内に申請）</li>
+            </ul>
+          </div>
+          <div class="km">
+            <h3>ការគ្រប់គ្រងប្រាក់កាស</h3>
+            <ul>
+              <li><strong>ប្រាក់ខែ:</strong> ត្រូវបានបញ្ចូលទៅក្នុងគណនីធនាគារតាមថ្ងៃដែលបានកំណត់ជារៀងរាល់ខែ។ សូមពិនិត្យបង្កាន់ដៃប្រាក់ខែរបស់អ្នក</li>
+              <li><strong>ពន្ធ:</strong> ពន្ធលើប្រាក់ចំណូល និងពន្ធលើអ្នករស់នៅត្រូវបានកាត់ពីប្រាក់ខែ</li>
+              <li><strong>ធានារ៉ាប់រងសង្គម:</strong> ធានារ៉ាប់រងសុខភាព ប្រាក់សោធន និងធានារ៉ាប់រងគ្មានការងារធ្វើត្រូវបានកាត់</li>
+              <li><strong>ការផ្ញើប្រាក់ទៅបរទេស:</strong> អ្នកអាចផ្ញើប្រាក់ទៅស្រុកកំណើតតាមរយៈធនាគារ Wise SBI Remit ជាដើម</li>
+              <li><strong>ប្រាក់ប្រគល់សោធនវិញ:</strong> អ្នកអាចដាក់ពាក្យស្នើសុំពេលត្រឡប់ទៅប្រទេស (ក្នុងរយៈពេល ២ ឆ្នាំ)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-content" id="life-health">
+        <div class="bi">
+          <div class="ja">
+            <h3>健康・医療</h3>
+            <ul>
+              <li><strong>健康保険証：</strong>病院に行く時は必ず持っていきましょう。医療費の自己負担は3割です</li>
+              <li><strong>病院の探し方：</strong>会社の担当者に聞くか、多言語対応の医療機関を利用しましょう</li>
+              <li><strong>健康診断：</strong>年1回、会社が健康診断を手配します。必ず受けましょう</li>
+              <li><strong>メンタルヘルス：</strong>悩みがある時は一人で抱え込まず、会社の相談窓口や支援機関に相談しましょう</li>
+            </ul>
+          </div>
+          <div class="km">
+            <h3>សុខភាព / ពេទ្យ</h3>
+            <ul>
+              <li><strong>កាតធានារ៉ាប់រងសុខភាព:</strong> សូមយកទៅពេលទៅមន្ទីរពេទ្យ។ អ្នកបង់តែ ៣០% នៃថ្លៃពេទ្យ</li>
+              <li><strong>របៀបស្វែងរកមន្ទីរពេទ្យ:</strong> សួរអ្នកទទួលខុសត្រូវរបស់ក្រុមហ៊ុន ឬប្រើមន្ទីរពេទ្យដែលមានសេវាភាសាច្រើន</li>
+              <li><strong>ការពិនិត្យសុខភាព:</strong> ក្រុមហ៊ុនរៀបចំការពិនិត្យសុខភាពម្តងក្នុង ១ ឆ្នាំ។ សូមចូលរួម</li>
+              <li><strong>សុខភាពផ្លូវចិត្ត:</strong> កុំរក្សាទុកបញ្ហាម្នាក់ឯង។ សូមពិគ្រោះជាមួយអ្នកទទួលខុសត្រូវ ឬអង្គការជំនួយ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-content" id="life-daily">
+        <div class="bi">
+          <div class="ja">
+            <h3>日常生活</h3>
+            <ul>
+              <li><strong>買い物：</strong>スーパー・コンビニ・100円ショップが便利です。ハラールやアジア食材の専門店もあります</li>
+              <li><strong>交通：</strong>バス・電車のICカード（Suica/PASMO等）を作ると便利です</li>
+              <li><strong>郵便・宅配：</strong>不在時は不在票がポストに入ります。再配達を依頼しましょう</li>
+              <li><strong>災害への備え：</strong>地震・台風に備えて避難場所を確認しておきましょう。防災アプリの導入を推奨します</li>
+            </ul>
+          </div>
+          <div class="km">
+            <h3>ជីវភាពប្រចាំថ្ងៃ</h3>
+            <ul>
+              <li><strong>ការទិញឥវ៉ាន់:</strong> ផ្សារទំនើប ហាងកុំវេនៀន និងហាង 100 យ៉េន គឺងាយស្រួល។ មានហាងអាហារអាស៊ីផងដែរ</li>
+              <li><strong>ការធ្វើដំណើរ:</strong> ធ្វើកាត IC (Suica/PASMO) សម្រាប់ឡានក្រុង និងរថភ្លើង</li>
+              <li><strong>ប្រៃសណីយ៍ / ការដឹកជញ្ជូន:</strong> ពេលអ្នកមិននៅផ្ទះ មានសន្លឹកជូនដំណឹងក្នុងប្រអប់សំបុត្រ។ សូមស្នើសុំដឹកជញ្ជូនម្តងទៀត</li>
+              <li><strong>ការរៀបចំសម្រាប់គ្រោះមហន្តរាយ:</strong> ពិនិត្យកន្លែងជម្រកសម្រាប់ការរញ្ជួយដី និងព្យុះ។ សូមដំឡើងកម្មវិធីប្រឆាំងគ្រោះមហន្តរាយ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-content" id="life-culture">
+        <div class="bi">
+          <div class="ja">
+            <h3>日本の文化・マナー</h3>
+            <ul>
+              <li><strong>時間厳守：</strong>日本では時間を守ることが非常に大切です。5分前行動を心がけましょう</li>
+              <li><strong>挨拶：</strong>「おはようございます」「お疲れ様です」など、場面に応じた挨拶を覚えましょう</li>
+              <li><strong>報連相：</strong>報告・連絡・相談は日本の仕事の基本です。問題がある時はすぐに報告しましょう</li>
+              <li><strong>お辞儀：</strong>挨拶や感謝の時にお辞儀をします。角度で丁寧さが変わります</li>
+              <li><strong>公共の場：</strong>電車やバスの中では静かにしましょう。電話は控えめに</li>
+            </ul>
+          </div>
+          <div class="km">
+            <h3>វប្បធម៌ និងសុជីវធម៌ជប៉ុន</h3>
+            <ul>
+              <li><strong>ភាពទាន់ពេលវេលា:</strong> នៅជប៉ុន ការគោរពពេលវេលាគឺសំខាន់ណាស់។ ព្យាយាមមកមុន ៥ នាទី</li>
+              <li><strong>ការស្វាគមន៍:</strong> រៀន 「おはようございます」(អរុណសួស្តី)「お疲れ様です」(អរគុណសម្រាប់ការធ្វើការ)</li>
+              <li><strong>ហូរ៉េនសូ (報連相):</strong> រាយការណ៍ ទំនាក់ទំនង ពិគ្រោះយោបល់ គឺជាមូលដ្ឋានគ្រឹះនៃការងារជប៉ុន។ រាយការណ៍ភ្លាមពេលមានបញ្ហា</li>
+              <li><strong>ការបោកក្បាល (お辞儀):</strong> បោកក្បាលពេលស្វាគមន៍ និងពេលអរគុណ</li>
+              <li><strong>កន្លែងសាធារណៈ:</strong> សូមស្ងៀមនៅក្នុងរថភ្លើង និងឡានក្រុង។ កាត់បន្ថយការប្រើទូរស័ព្ទ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WORK ===================== -->
+<div class="section" id="sec-work">
+  <div class="card">
+    <h2>🚛 職場定着ガイド / ការណែនាំអំពីការបន្តការងារនៅកន្លែងធ្វើការ</h2>
+  </div>
+
+  <div class="for-company">
+    <div class="card accent">
+      <h3><span class="badge badge-company">企業向け</span> 定着率を高める7つの施策</h3>
+
+      <div style="margin-bottom: 20px;">
+        <h3>1. メンター・バディ制度の導入</h3>
+        <p>外国人ドライバー1名に対し、日本人の先輩ドライバー1名をバディとして配置します。最初の3ヶ月間は同乗指導も含め、仕事と生活の両面でサポートする体制を作りましょう。</p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3>2. 定期的な面談の実施</h3>
+        <p>法定の3ヶ月面談に加え、最初の6ヶ月間は月1回の面談を推奨します。母国語対応可能な通訳を手配し、本音を引き出せる環境を整えましょう。</p>
+        <div class="alert alert-warning">
+          <div class="alert-title">⚠️ 面談で確認すべきポイント</div>
+          仕事の悩み・人間関係・生活上の困りごと・体調・給与への不満・将来のキャリア希望
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3>3. キャリアパスの明示</h3>
+        <p>「頑張っても先が見えない」状態は離職の最大要因です。スキルアップに応じた昇給基準、資格取得支援（大型免許・けん引免許等）、リーダー登用の可能性を入社時に説明しましょう。</p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3>4. 多文化共生の職場づくり</h3>
+        <p>「外国人だから」という特別扱いではなく、文化的背景を理解した上での公平な扱いが重要です。日本人社員向けの異文化理解研修も実施しましょう。</p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3>5. コミュニケーション環境の整備</h3>
+        <ul>
+          <li>指示書・点検表の多言語化（やさしい日本語＋クメール語）</li>
+          <li>翻訳アプリ（Google翻訳・VoiceTra等）の業務利用を許可</li>
+          <li>写真・イラスト付きのマニュアル整備</li>
+        </ul>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3>6. 生活面のフォロー継続</h3>
+        <p>入国直後だけでなく、継続的な生活サポートが定着の鍵です。季節の変化への対応（冬物衣類・暖房の使い方等）、地域のカンボジアコミュニティの紹介なども効果的です。</p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <h3>7. 成功体験の共有</h3>
+        <p>社内で外国人ドライバーの活躍事例を共有し、本人のモチベーション向上と日本人社員の意識改革を同時に進めましょう。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="for-worker">
+    <div class="card success">
+      <h3><span class="badge badge-worker">本人向け</span> 仕事で大切なこと / អ្វីដែលសំខាន់ក្នុងការងារ</h3>
+
+      <div class="bi">
+        <div class="ja">
+          <h3>安全運転の基本</h3>
+          <ul>
+            <li><strong>出発前点検：</strong>毎日、運転前に車両の点検をします（タイヤ・ブレーキ・ライト・オイル等）</li>
+            <li><strong>アルコールチェック：</strong>運転前のアルコール検知は必ず受けます。飲酒運転は絶対にダメです — 即解雇・在留資格取消の可能性があります</li>
+            <li><strong>速度制限：</strong>制限速度を必ず守りましょう。日本の速度制限は厳格です</li>
+            <li><strong>運転日報：</strong>毎日の運転記録を正確に記入しましょう</li>
+            <li><strong>休憩：</strong>連続運転時間の制限を守り、適切に休憩を取りましょう</li>
+          </ul>
+        </div>
+        <div class="km">
+          <h3>មូលដ្ឋានគ្រឹះនៃការបើកបរដោយសុវត្ថិភាព</h3>
+          <ul>
+            <li><strong>ការត្រួតពិនិត្យមុនចេញដំណើរ:</strong> ពិនិត្យរថយន្តជារៀងរាល់ថ្ងៃមុនពេលបើកបរ (កង់ ហ្វ្រាំង អំពូល ប្រេង...)</li>
+            <li><strong>ការត្រួតពិនិត្យអាល់កុល:</strong> ត្រូវធ្វើការត្រួតពិនិត្យអាល់កុលមុនពេលបើកបរ។ ការបើកបរក្រោមឥទ្ធិពលស្រា មិនអាចទទួលយកបានដាច់ខាត — អាចត្រូវបណ្ដេញពីការងារ និងដកហូតស្ថានភាពស្នាក់នៅ</li>
+            <li><strong>កម្រិតល្បឿន:</strong> សូមគោរពកម្រិតល្បឿន។ ច្បាប់ល្បឿនជប៉ុនគឺតឹងរ៉ឹង</li>
+            <li><strong>កំណត់ត្រាបើកបរប្រចាំថ្ងៃ:</strong> សរសេរកំណត់ត្រាបើកបរប្រចាំថ្ងៃដោយត្រឹមត្រូវ</li>
+            <li><strong>ការសម្រាក:</strong> គោរពពេលវេលាបើកបរបន្តបន្ទាប់ ហើយសម្រាកឱ្យបានសមរម្យ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert alert-danger">
+        <div class="alert-title">🚨 絶対にやってはいけないこと / អ្វីដែលមិនត្រូវធ្វើដាច់ខាត</div>
+        <div class="bi">
+          <div class="ja">
+            <ul>
+              <li>飲酒運転（免許取消＋在留資格取消）</li>
+              <li>無免許運転・免許証不携帯</li>
+              <li>スマートフォンを見ながらの運転</li>
+              <li>過労運転（体調が悪い時は必ず報告）</li>
+              <li>事故を起こした時に逃げること（ひき逃げ）</li>
+            </ul>
+          </div>
+          <div class="km">
+            <ul>
+              <li>ការបើកបរក្រោមឥទ្ធិពលស្រា (ដកបណ្ណបើកបរ + ដកហូតស្ថានភាពស្នាក់នៅ)</li>
+              <li>ការបើកបរដោយគ្មានបណ្ណបើកបរ / មិនយកបណ្ណបើកបរ</li>
+              <li>ការមើលស្មាតហ្វូនពេលបើកបរ</li>
+              <li>ការបើកបរពេលអស់កម្លាំង (រាយការណ៍ជានិច្ចពេលមិនស្រួលខ្លួន)</li>
+              <li>ការរត់គេចពេលកើតគ្រោះថ្នាក់ (ការរត់គេចបន្ទាប់ពីបុកគេ)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LANGUAGE ===================== -->
+<div class="section" id="sec-language">
+  <div class="card">
+    <h2>💬 言語サポート / ជំនួយភាសា</h2>
+    <p class="ja">ドライバー業務で必要な日本語フレーズ集です。</p>
+    <p class="km" style="color:var(--km-accent);">ឃ្លាភាសាជប៉ុនដែលចាំបាច់សម្រាប់ការងារបើកបរ។</p>
+  </div>
+
+  <div class="sub-tabs">
+    <button class="sub-tab active" data-tab="lang-greet">挨拶</button>
+    <button class="sub-tab" data-tab="lang-drive">運転・業務</button>
+    <button class="sub-tab" data-tab="lang-emergency">緊急時</button>
+    <button class="sub-tab" data-tab="lang-daily">日常・基本</button>
+    <button class="sub-tab" data-tab="lang-shopping">買い物・食事</button>
+    <button class="sub-tab" data-tab="lang-transport">交通・道案内</button>
+    <button class="sub-tab" data-tab="lang-hospital">病院・体調</button>
+    <button class="sub-tab" data-tab="lang-workplace">職場コミュニケーション</button>
+    <button class="sub-tab" data-tab="lang-neighbor">近所・生活</button>
+    <button class="sub-tab" data-tab="lang-numbers">数字・時間</button>
+  </div>
+
+  <div class="sub-content active" id="lang-greet">
+    <div class="phrase-card">
+      <div class="phrase-ja">おはようございます</div>
+      <div class="phrase-km">អរុណសួស្តី (arun suosdei)</div>
+      <div class="phrase-context">朝の挨拶。出勤時に使います / ការស្វាគមន៍ពេលព្រឹក។ ប្រើពេលមកធ្វើការ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">お疲れ様です</div>
+      <div class="phrase-km">អរគុណសម្រាប់ការខិតខំធ្វើការ (arkun somrab kar khitkhom thveu kar)</div>
+      <div class="phrase-context">仕事中・退勤時の挨拶 / ការស្វាគមន៍ពេលធ្វើការ និងពេលចេញពីការងារ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">よろしくお願いします</div>
+      <div class="phrase-km">សូមជួយផង / សូមអរគុណជាមុន (som chuoy phong)</div>
+      <div class="phrase-context">自己紹介時や依頼時に使う万能フレーズ / ឃ្លាដ៏មានប្រយោជន៍ពេលណែនាំខ្លួន ឬស្នើសុំ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">すみません</div>
+      <div class="phrase-km">សុំទោស (som tos)</div>
+      <div class="phrase-context">謝る時・声をかける時の両方で使えます / ប្រើបានទាំងពេលសុំទោស និងពេលហៅគេ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">ありがとうございます</div>
+      <div class="phrase-km">អរគុណច្រើន (arkun chraen)</div>
+      <div class="phrase-context">感謝の気持ちを伝える / បង្ហាញការដឹងគុណ</div>
+    </div>
+  </div>
+
+  <div class="sub-content" id="lang-drive">
+    <div class="phrase-card">
+      <div class="phrase-ja">出発します（しゅっぱつします）</div>
+      <div class="phrase-km">ខ្ញុំចេញដំណើរ (khnhom chenh damnaoer)</div>
+      <div class="phrase-context">配送出発時に運行管理者に報告 / រាយការណ៍ទៅអ្នកគ្រប់គ្រងពេលចេញដំណើរដឹកជញ្ជូន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">到着しました（とうちゃくしました）</div>
+      <div class="phrase-km">ខ្ញុំមកដល់ហើយ (khnhom mok dol haey)</div>
+      <div class="phrase-context">目的地到着時に報告 / រាយការណ៍ពេលមកដល់គោលដៅ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">点検完了です（てんけんかんりょうです）</div>
+      <div class="phrase-km">ការត្រួតពិនិត្យរួចរាល់ (kar truat pinitya ruochreal)</div>
+      <div class="phrase-context">車両の日常点検が終わった時 / ពេលពិនិត្យរថយន្តប្រចាំថ្ងៃរួចរាល់</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">異常があります（いじょうがあります）</div>
+      <div class="phrase-km">មានបញ្ហា (mean banhha)</div>
+      <div class="phrase-context">車両の不具合を報告する時 / ពេលរាយការណ៍អំពីបញ្ហារថយន្ត</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">荷物を積みます / 降ろします</div>
+      <div class="phrase-km">ខ្ញុំផ្ទុកទំនិញ / ខ្ញុំចុះទំនិញ (khnhom phtouk tomneanh / khnhom choh tomneanh)</div>
+      <div class="phrase-context">積み降ろし作業の報告 / រាយការណ៍ការផ្ទុក និងចុះទំនិញ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">休憩します（きゅうけいします）</div>
+      <div class="phrase-km">ខ្ញុំសម្រាក (khnhom somrak)</div>
+      <div class="phrase-context">休憩に入ることを報告 / រាយការណ៍ការចូលសម្រាក</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">渋滞しています（じゅうたいしています）</div>
+      <div class="phrase-km">មានស្ទះផ្លូវ (mean steah phlov)</div>
+      <div class="phrase-context">遅延が発生する時に連絡 / ទាក់ទងពេលមានការយឺតយ៉ាវ</div>
+    </div>
+  </div>
+
+  <div class="sub-content" id="lang-emergency">
+    <div class="phrase-card" style="border-color: var(--danger);">
+      <div class="phrase-ja">事故が起きました（じこがおきました）</div>
+      <div class="phrase-km">មានគ្រោះថ្នាក់ (mean kroah thnak)</div>
+      <div class="phrase-context">交通事故の報告 / រាយការណ៍គ្រោះថ្នាក់ចរាចរណ៍</div>
+    </div>
+    <div class="phrase-card" style="border-color: var(--danger);">
+      <div class="phrase-ja">けが人がいます（けがにんがいます）</div>
+      <div class="phrase-km">មានអ្នករបួស (mean neak robous)</div>
+      <div class="phrase-context">負傷者がいる場合 / ពេលមានអ្នករបួស</div>
+    </div>
+    <div class="phrase-card" style="border-color: var(--danger);">
+      <div class="phrase-ja">救急車を呼んでください（きゅうきゅうしゃをよんでください）</div>
+      <div class="phrase-km">សូមហៅរថយន្តសង្គ្រោះបន្ទាន់ (som hav rothyont songkroah bontoan)</div>
+      <div class="phrase-context">119番に電話 / ទូរស័ព្ទទៅលេខ 119</div>
+    </div>
+    <div class="phrase-card" style="border-color: var(--danger);">
+      <div class="phrase-ja">車が故障しました（くるまがこしょうしました）</div>
+      <div class="phrase-km">រថយន្តខូច (rothyont khouch)</div>
+      <div class="phrase-context">路上で車が動かなくなった時 / ពេលរថយន្តឈប់ដំណើរការនៅលើផ្លូវ</div>
+    </div>
+    <div class="phrase-card" style="border-color: var(--danger);">
+      <div class="phrase-ja">体調が悪いです（たいちょうがわるいです）</div>
+      <div class="phrase-km">ខ្ញុំមិនស្រួលខ្លួន (khnhom min sruol khluon)</div>
+      <div class="phrase-context">体調不良の報告 / រាយការណ៍ពេលមិនស្រួលខ្លួន</div>
+    </div>
+  </div>
+
+  <div class="sub-content" id="lang-daily">
+    <h3 style="margin-bottom:12px;">基本のコミュニケーション / ការទំនាក់ទំនងមូលដ្ឋាន</h3>
+    <div class="phrase-card">
+      <div class="phrase-ja">これをお願いします</div>
+      <div class="phrase-km">សូមអ្នកទេះ (som anak teh) / សូមជួយ (som chuoy)</div>
+      <div class="phrase-context">お店で注文する時・何かを依頼する時 / ពេលបញ្ជាទិញនៅហាង ឬពេលស្នើសុំ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">いくらですか？</div>
+      <div class="phrase-km">ថ្លៃប៉ុន្មាន? (thlai ponman?)</div>
+      <div class="phrase-context">値段を聞く時 / ពេលសួរតម្លៃ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">わかりました / わかりません</div>
+      <div class="phrase-km">ខ្ញុំយល់ / ខ្ញុំមិនយល់ (khnhom yol / khnhom min yol)</div>
+      <div class="phrase-context">理解の有無を伝える / បង្ហាញថាយល់ ឬមិនយល់</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">もう一度言ってください</div>
+      <div class="phrase-km">សូមនិយាយម្តងទៀត (som niyeay mdong tiet)</div>
+      <div class="phrase-context">聞き取れなかった時 / ពេលស្តាប់មិនច្បាស់</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">ゆっくり話してください</div>
+      <div class="phrase-km">សូមនិយាយយឺតៗ (som niyeay yeut yeut)</div>
+      <div class="phrase-context">早口で聞き取れない時 / ពេលគេនិយាយលឿនពេក</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">日本語があまり上手ではありません</div>
+      <div class="phrase-km">ខ្ញុំមិនសូវពូកែភាសាជប៉ុនទេ (khnhom min souv poukae phiesa chapoun te)</div>
+      <div class="phrase-context">言葉が通じにくい時に最初に伝える / ប្រាប់ជាមុនពេលពិបាកប្រាស្រ័យទាក់ទង</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">これは日本語で何と言いますか？</div>
+      <div class="phrase-km">នេះភាសាជប៉ុនថាម៉េច? (nih phiesa chapoun tha mech?)</div>
+      <div class="phrase-context">言葉を覚えたい時に使える / ប្រើពេលចង់រៀនពាក្យ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">はい / いいえ</div>
+      <div class="phrase-km">បាទ/ចាស / ទេ (bat/chas / te)</div>
+      <div class="phrase-context">肯定と否定。បាទ=男性、ចាស=女性 / បាទ សម្រាប់បុរស ចាស សម្រាប់ស្រី</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">大丈夫です（だいじょうぶです）</div>
+      <div class="phrase-km">គ្មានបញ្ហាទេ (kmean banhha te)</div>
+      <div class="phrase-context">問題ないことを伝える・断る時にも使える / ប្រាប់ថាគ្មានបញ្ហា ឬប្រើពេលបដិសេធ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">ちょっと待ってください</div>
+      <div class="phrase-km">សូមរង់ចាំបន្តិច (som rongcham bontich)</div>
+      <div class="phrase-context">少し時間がほしい時 / ពេលត្រូវការពេលវេលាបន្តិច</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">お先に失礼します（おさきにしつれいします）</div>
+      <div class="phrase-km">សុំទោស ខ្ញុំសូមទៅមុន (som tos khnhom som tov mun)</div>
+      <div class="phrase-context">先に帰る時の挨拶 / ការស្វាគមន៍ពេលចេញមុនគេ</div>
+    </div>
+  </div>
+
+  <!-- ===== 買い物・食事 ===== -->
+  <div class="sub-content" id="lang-shopping">
+    <h3 style="margin-bottom:12px;">買い物 / ការទិញឥវ៉ាន់</h3>
+    <div class="phrase-card">
+      <div class="phrase-ja">袋をください（ふくろをください）</div>
+      <div class="phrase-km">សូមថង់ (som thong)</div>
+      <div class="phrase-context">レジ袋が必要な時（有料の場合が多い） / ពេលត្រូវការថង់ (ភាគច្រើនមានថ្លៃ)</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">カードで払えますか？</div>
+      <div class="phrase-km">អាចបង់ដោយកាតបានទេ? (ach bong doy kat ban te?)</div>
+      <div class="phrase-context">キャッシュレス決済の確認 / ពិនិត្យការបង់ប្រាក់តាមកាត</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">温めてください（あたためてください）</div>
+      <div class="phrase-km">សូមកម្តៅឱ្យ (som komdav oy)</div>
+      <div class="phrase-context">コンビニでお弁当を温めてもらう時 / ពេលសុំកម្តៅអាហារនៅហាងកុំវេនៀន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">お箸をください / フォークをください</div>
+      <div class="phrase-km">សូមចង្កឹះ / សូមសម (som changkeh / som som)</div>
+      <div class="phrase-context">カトラリーをもらう時 / ពេលសុំឧបករណ៍បរិភោគ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">レシートはいりません</div>
+      <div class="phrase-km">មិនត្រូវការបង្កាន់ដៃទេ (min trovkar bongkandai te)</div>
+      <div class="phrase-context">レシート不要の時 / ពេលមិនត្រូវការបង្កាន់ដៃ</div>
+    </div>
+    <h3 style="margin: 20px 0 12px;">食事 / អាហារ</h3>
+    <div class="phrase-card">
+      <div class="phrase-ja">これは何ですか？</div>
+      <div class="phrase-km">នេះជាអ្វី? (nih chea avei?)</div>
+      <div class="phrase-context">メニューや食材を確認する時 / ពេលពិនិត្យម៉ឺនុយ ឬគ្រឿងផ្សំ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">豚肉（ぶたにく）は入っていますか？</div>
+      <div class="phrase-km">មានសាច់ជ្រូកក្នុងនេះទេ? (mean sach chruk knong nih te?)</div>
+      <div class="phrase-context">宗教上の食事制限がある場合 / ពេលមានការរឹតត្បិតអាហារតាមសាសនា</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">辛くしないでください（からくしないでください）</div>
+      <div class="phrase-km">សូមកុំដាក់ហឹរ (som kom dak her)</div>
+      <div class="phrase-context">辛い料理が苦手な場合 / ពេលមិនចូលចិត្តអាហារហឹរ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">おいしいです</div>
+      <div class="phrase-km">ឆ្ងាញ់ (chngañ)</div>
+      <div class="phrase-context">料理を褒める時。日本人は喜びます / ពេលសរសើរអាហារ។ ជនជាតិជប៉ុនរីករាយ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">ごちそうさまでした</div>
+      <div class="phrase-km">អរគុណសម្រាប់អាហារ (arkun somrab ahar)</div>
+      <div class="phrase-context">食事の後に言う感謝の言葉 / ពាក្យអរគុណបន្ទាប់ពីបរិភោគ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">水をください（みずをください）</div>
+      <div class="phrase-km">សូមទឹក (som teuk)</div>
+      <div class="phrase-context">レストランで水を頼む（日本では無料のことが多い） / សុំទឹកនៅភោជនីយដ្ឋាន (ជាទូទៅឥតគិតថ្លៃនៅជប៉ុន)</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">お会計をお願いします（おかいけいをおねがいします）</div>
+      <div class="phrase-km">សូមគិតលុយ (som kit luy)</div>
+      <div class="phrase-context">食事の後に支払いをする時 / ពេលចង់បង់ប្រាក់បន្ទាប់ពីបរិភោគ</div>
+    </div>
+  </div>
+
+  <!-- ===== 交通・道案内 ===== -->
+  <div class="sub-content" id="lang-transport">
+    <h3 style="margin-bottom:12px;">交通・移動 / ការធ្វើដំណើរ</h3>
+    <div class="phrase-card">
+      <div class="phrase-ja">〜はどこですか？（〜はどこですか）</div>
+      <div class="phrase-km">〜នៅឯណា? (~ nov ena?)</div>
+      <div class="phrase-context">場所を聞く時。例：「駅はどこですか？」 / ពេលសួរកន្លែង។ ឧ. "ស្ថានីយ៍នៅឯណា?"</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">右（みぎ）/ 左（ひだり）/ まっすぐ</div>
+      <div class="phrase-km">ស្តាំ (sdam) / ឆ្វេង (chveng) / ត្រង់ (trong)</div>
+      <div class="phrase-context">方向の基本。運転にも日常にも必須 / ទិសដៅមូលដ្ឋាន។ ចាំបាច់សម្រាប់ការបើកបរ និងជីវភាពប្រចាំថ្ងៃ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">〜まで歩いて何分ですか？</div>
+      <div class="phrase-km">ដើរទៅ〜ប៉ុន្មាននាទី? (daoer tov ~ ponman neati?)</div>
+      <div class="phrase-context">距離の目安を聞く時 / ពេលសួរចម្ងាយ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">この電車は〜に止まりますか？</div>
+      <div class="phrase-km">រថភ្លើងនេះឈប់នៅ〜ទេ? (rothphleung nih chhob nov ~ te?)</div>
+      <div class="phrase-context">電車の行き先を確認する時 / ពេលពិនិត្យគោលដៅរថភ្លើង</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">次の駅はどこですか？（つぎのえきはどこですか）</div>
+      <div class="phrase-km">ស្ថានីយ៍បន្ទាប់នៅឯណា? (sthaniy bontob nov ena?)</div>
+      <div class="phrase-context">乗り間違いを防ぐ / ដើម្បីការពារការជិះខុស</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">乗り換えはどこですか？（のりかえ）</div>
+      <div class="phrase-km">ផ្លាស់ប្តូរនៅឯណា? (phlas bdor nov ena?)</div>
+      <div class="phrase-context">電車・バスの乗り換えを聞く時 / ពេលសួរអំពីការប្តូរជិះ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">ここで降ります（ここでおります）</div>
+      <div class="phrase-km">ខ្ញុំចុះនៅទីនេះ (khnhom choh nov ti nih)</div>
+      <div class="phrase-context">バスやタクシーで降りる時 / ពេលចុះពីឡានក្រុង ឬតាក់ស៊ី</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">終電は何時ですか？（しゅうでん）</div>
+      <div class="phrase-km">រថភ្លើងចុងក្រោយម៉ោងប៉ុន្មាន? (rothphleung chongkraoy maong ponman?)</div>
+      <div class="phrase-context">夜遅くに帰る時の確認 / ពេលពិនិត្យការត្រឡប់មកវិញពេលយប់</div>
+    </div>
+  </div>
+
+  <!-- ===== 病院・体調 ===== -->
+  <div class="sub-content" id="lang-hospital">
+    <h3 style="margin-bottom:12px;">病院・体調 / មន្ទីរពេទ្យ / សុខភាព</h3>
+    <div class="phrase-card">
+      <div class="phrase-ja">頭が痛いです（あたまがいたいです）</div>
+      <div class="phrase-km">ឈឺក្បាល (chheu kbal)</div>
+      <div class="phrase-context">頭痛の時 / ពេលឈឺក្បាល</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">お腹が痛いです（おなかがいたいです）</div>
+      <div class="phrase-km">ឈឺពោះ (chheu puoh)</div>
+      <div class="phrase-context">腹痛の時 / ពេលឈឺពោះ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">熱があります（ねつがあります）</div>
+      <div class="phrase-km">ខ្ញុំមានគ្រុន (khnhom mean krun)</div>
+      <div class="phrase-context">発熱を伝える / ប្រាប់ថាមានគ្រុន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">咳が出ます（せきがでます）</div>
+      <div class="phrase-km">ខ្ញុំក្អក (khnhom kaok)</div>
+      <div class="phrase-context">咳の症状を伝える / ប្រាប់ថាមានអាការៈក្អក</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">腰が痛いです（こしがいたいです）</div>
+      <div class="phrase-km">ឈឺចង្កេះ (chheu changkeh)</div>
+      <div class="phrase-context">腰痛はドライバーに多い症状 / ឈឺចង្កេះគឺជាអាការៈដែលអ្នកបើកបរច្រើនមាន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">目がかすみます（めがかすみます）</div>
+      <div class="phrase-km">ភ្នែកព្រិល (phnek pril)</div>
+      <div class="phrase-context">視力の問題。運転に直結するので必ず報告 / បញ្ហាភ្នែក។ ទាក់ទងនឹងការបើកបរ សូមរាយការណ៍ជានិច្ច</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">眠れません（ねむれません）</div>
+      <div class="phrase-km">ខ្ញុំគេងមិនលក់ (khnhom keng min lok)</div>
+      <div class="phrase-context">不眠の相談。運転の安全に関わる重要な症状 / ការពិគ្រោះអំពីការគេងមិនលក់។ ទាក់ទងសុវត្ថិភាពបើកបរ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">薬をください（くすりをください）</div>
+      <div class="phrase-km">សូមថ្នាំ (som thnam)</div>
+      <div class="phrase-context">薬局で薬を買う時 / ពេលទិញថ្នាំនៅឱសថស្ថាន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">アレルギーがあります</div>
+      <div class="phrase-km">ខ្ញុំមានអាឡែស៊ី (khnhom mean allergie)</div>
+      <div class="phrase-context">病院や食事の場面で重要 / សំខាន់នៅមន្ទីរពេទ្យ និងពេលបរិភោគ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">保険証を持っています（ほけんしょうをもっています）</div>
+      <div class="phrase-km">ខ្ញុំមានកាតធានារ៉ាប់រង (khnhom mean kat thieanaroabrong)</div>
+      <div class="phrase-context">病院の受付で見せる / បង្ហាញនៅភ្នាក់ងារទទួលភ្ញៀវមន្ទីរពេទ្យ</div>
+    </div>
+  </div>
+
+  <!-- ===== 職場コミュニケーション ===== -->
+  <div class="sub-content" id="lang-workplace">
+    <h3 style="margin-bottom:12px;">職場での会話 / ការសន្ទនានៅកន្លែងធ្វើការ</h3>
+    <div class="phrase-card">
+      <div class="phrase-ja">すみません、質問があります（しつもんがあります）</div>
+      <div class="phrase-km">សុំទោស ខ្ញុំមានសំណួរ (som tos khnhom mean somnuor)</div>
+      <div class="phrase-context">上司や同僚に質問する時 / ពេលសួរសំណួរទៅថ្នាក់លើ ឬមិត្តរួមការងារ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">手伝いましょうか？（てつだいましょうか）</div>
+      <div class="phrase-km">ខ្ញុំជួយបានទេ? (khnhom chuoy ban te?)</div>
+      <div class="phrase-context">同僚を手伝う申し出。好印象につながる / ការស្នើសុំជួយមិត្តរួមការងារ។ ផ្តល់ចំណាប់អារម្មណ៍ល្អ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">今日は残業ですか？（ざんぎょう）</div>
+      <div class="phrase-km">ថ្ងៃនេះមានការងារបន្ថែមទេ? (thngai nih mean kar ngea bontherm te?)</div>
+      <div class="phrase-context">残業の有無を確認する / ពិនិត្យថាមានការងារបន្ថែមឬទេ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">明日休みたいのですが…（あしたやすみたい）</div>
+      <div class="phrase-km">ខ្ញុំចង់ឈប់សម្រាកថ្ងៃស្អែក... (khnhom chong chhob somrak thngai saek...)</div>
+      <div class="phrase-context">休暇を申請する時 / ពេលស្នើសុំច្បាប់ឈប់សម្រាក</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">遅れます。すみません（おくれます）</div>
+      <div class="phrase-km">ខ្ញុំនឹងមកយឺត។ សុំទោស (khnhom nung mok yeut. som tos)</div>
+      <div class="phrase-context">遅刻しそうな時は必ず事前連絡 / ពេលប្រហែលយឺត សូមជូនដំណឹងជាមុន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">確認してもいいですか？（かくにんしてもいいですか）</div>
+      <div class="phrase-km">ខ្ញុំអាចពិនិត្យបានទេ? (khnhom ach pinitya ban te?)</div>
+      <div class="phrase-context">指示の内容を再確認する時。間違いを防ぐ / ពេលពិនិត្យការណែនាំឡើងវិញ។ ការពារកំហុស</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">ここに名前を書けばいいですか？</div>
+      <div class="phrase-km">ខ្ញុំសរសេរឈ្មោះនៅទីនេះមែនទេ? (khnhom sorsae chhmoh nov ti nih men te?)</div>
+      <div class="phrase-context">書類記入時 / ពេលបំពេញឯកសារ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">報告します（ほうこくします）</div>
+      <div class="phrase-km">ខ្ញុំរាយការណ៍ (khnhom reay karnn)</div>
+      <div class="phrase-context">ホウレンソウの基本。業務報告の冒頭に / មូលដ្ឋានគ្រឹះនៃ "ហូរ៉េនសូ"។ នៅដើមរបាយការណ៍ការងារ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">相談させてください（そうだんさせてください）</div>
+      <div class="phrase-km">សូមអនុញ្ញាតឱ្យខ្ញុំពិគ្រោះ (som anunhhat oy khnhom pikroah)</div>
+      <div class="phrase-context">悩みや問題を相談したい時 / ពេលចង់ពិគ្រោះអំពីបញ្ហា ឬការព្រួយបារម្ភ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">お疲れ様でした。お先に失礼します</div>
+      <div class="phrase-km">អរគុណសម្រាប់ការធ្វើការ។ ខ្ញុំសូមទៅមុន (arkun somrab kar thveu kar. khnhom som tov mun)</div>
+      <div class="phrase-context">退勤時の定番フレーズ / ឃ្លាស្តង់ដារពេលចេញពីការងារ</div>
+    </div>
+  </div>
+
+  <!-- ===== 近所・生活 ===== -->
+  <div class="sub-content" id="lang-neighbor">
+    <h3 style="margin-bottom:12px;">ご近所・生活 / អ្នកជិតខាង / ជីវភាព</h3>
+    <div class="phrase-card">
+      <div class="phrase-ja">こんにちは。隣に引っ越してきました</div>
+      <div class="phrase-km">សួស្តី។ ខ្ញុំទើបផ្លាស់មកនៅជិត (suosdei. khnhom toeb phlas mok nov chit)</div>
+      <div class="phrase-context">引っ越し後に近所の人に挨拶する。日本では大切な習慣 / ការស្វាគមន៍អ្នកជិតខាងបន្ទាប់ពីផ្លាស់មក។ ទម្លាប់សំខាន់នៅជប៉ុន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">ゴミは何曜日に出しますか？（なんようび）</div>
+      <div class="phrase-km">បោះសំរាមថ្ងៃអ្វី? (boh somram thngai avei?)</div>
+      <div class="phrase-context">ゴミ出しの曜日を確認する / ពិនិត្យថ្ងៃបោះសំរាម</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">すみません、うるさくしてしまいました</div>
+      <div class="phrase-km">សុំទោស ខ្ញុំបានបង្កើតសំឡេងរំខាន (som tos khnhom ban bangkaoet somlaeng romkhean)</div>
+      <div class="phrase-context">騒音で迷惑をかけた時に謝る / ពេលសុំទោorg ព្រោះសំឡេងរំខាន</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">Wi-Fiのパスワードは何ですか？</div>
+      <div class="phrase-km">លេខសម្ងាត់ Wi-Fi ជាអ្វី? (lek somngoat Wi-Fi chea avei?)</div>
+      <div class="phrase-context">住居やお店でWi-Fiを使いたい時 / ពេលចង់ប្រើ Wi-Fi នៅកន្លែងរស់នៅ ឬហាង</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">エアコンの使い方を教えてください</div>
+      <div class="phrase-km">សូមប្រាប់ពីរបៀបប្រើម៉ាស៊ីនត្រជាក់ (som prab pi robib prae masin tracheak)</div>
+      <div class="phrase-context">家電の使い方がわからない時 / ពេលមិនដឹងពីរបៀបប្រើគ្រឿងអគ្គិសនី</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">お湯が出ません（おゆがでません）</div>
+      <div class="phrase-km">ទឹកក្ដៅមិនចេញ (teuk kdav min chenh)</div>
+      <div class="phrase-context">住居のトラブルを報告する時 / ពេលរាយការណ៍បញ្ហានៅកន្លែងរស់នៅ</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">鍵をなくしました（かぎをなくしました）</div>
+      <div class="phrase-km">ខ្ញុំបាត់សោ (khnhom bat so)</div>
+      <div class="phrase-context">家の鍵を紛失した時。すぐに管理会社に連絡 / ពេលបាត់សោផ្ទះ។ ទាក់ទងក្រុមហ៊ុនគ្រប់គ្រងភ្លាម</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">郵便物が届きました（ゆうびんぶつがとどきました）</div>
+      <div class="phrase-km">សំបុត្រមកដល់ហើយ (sambot mok dol haey)</div>
+      <div class="phrase-context">荷物や手紙が届いた時 / ពេលអីវ៉ាន់ ឬសំបុត្រមកដល់</div>
+    </div>
+    <div class="phrase-card">
+      <div class="phrase-ja">再配達をお願いします（さいはいたつ）</div>
+      <div class="phrase-km">សូមដឹកជញ្ជូនម្តងទៀត (som deukchenhchuon mdong tiet)</div>
+      <div class="phrase-context">不在で荷物を受け取れなかった時 / ពេលមិនអាចទទួលអីវ៉ាន់ព្រោះមិននៅផ្ទះ</div>
+    </div>
+  </div>
+
+  <div class="sub-content" id="lang-numbers">
+    <table class="info-table">
+      <thead><tr><th>数字</th><th>日本語</th><th>ខ្មែរ</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>いち (ichi)</td><td>មួយ (muoy)</td></tr>
+        <tr><td>2</td><td>に (ni)</td><td>ពីរ (pii)</td></tr>
+        <tr><td>3</td><td>さん (san)</td><td>បី (bei)</td></tr>
+        <tr><td>4</td><td>よん / し (yon / shi)</td><td>បួន (buon)</td></tr>
+        <tr><td>5</td><td>ご (go)</td><td>ប្រាំ (pram)</td></tr>
+        <tr><td>10</td><td>じゅう (juu)</td><td>ដប់ (dop)</td></tr>
+        <tr><td>100</td><td>ひゃく (hyaku)</td><td>មួយរយ (muoy roy)</td></tr>
+        <tr><td>1,000</td><td>せん (sen)</td><td>មួយពាន់ (muoy poan)</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top: 16px;">
+      <h3>時間の言い方 / របៀបនិយាយពេលវេលា</h3>
+      <table class="info-table">
+        <thead><tr><th>日本語</th><th>ខ្មែរ</th><th>例 / ឧទាហរណ៍</th></tr></thead>
+        <tbody>
+          <tr><td>〜時 (ji)</td><td>ម៉ោង (maong)</td><td>3時 = さんじ = ម៉ោង ៣</td></tr>
+          <tr><td>〜分 (fun / pun)</td><td>នាទី (neati)</td><td>30分 = さんじゅっぷん = ៣០ នាទី</td></tr>
+          <tr><td>午前 (gozen)</td><td>ពេលព្រឹក (pel prik)</td><td>午前8時 = ម៉ោង ៨ ព្រឹក</td></tr>
+          <tr><td>午後 (gogo)</td><td>ពេលរសៀល (pel rosiel)</td><td>午後5時 = ម៉ោង ៥ រសៀល</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RIGHTS ===================== -->
+<div class="section" id="sec-rights">
+  <div class="card">
+    <h2>⚖️ 権利と義務 / សិទ្ធិ និងកាតព្វកិច្ច</h2>
+  </div>
+
+  <div class="for-worker">
+    <div class="card success">
+      <h3><span class="badge badge-worker">本人向け</span> あなたの権利 / សិទ្ធិរបស់អ្នក</h3>
+      <div class="bi">
+        <div class="ja">
+          <ul>
+            <li><strong>同等報酬の権利：</strong>同じ仕事をする日本人と同等以上の給料を受け取る権利があります</li>
+            <li><strong>有給休暇：</strong>6ヶ月以上働き、8割以上出勤した場合、有給休暇が付与されます</li>
+            <li><strong>残業代：</strong>時間外労働には割増賃金（25%以上）が支払われます</li>
+            <li><strong>社会保険：</strong>健康保険・厚生年金・雇用保険・労災保険に加入する権利があります</li>
+            <li><strong>転職の自由：</strong>同じ分野内であれば転職できます（会社が止めることはできません）</li>
+            <li><strong>相談する権利：</strong>困った時は登録支援機関、労働基準監督署、外国人総合相談センターに相談できます</li>
+            <li><strong>パスポートの自己管理：</strong>会社がパスポートや在留カードを預かることは違法です</li>
+          </ul>
+        </div>
+        <div class="km">
+          <ul>
+            <li><strong>សិទ្ធិទទួលប្រាក់ខែស្មើគ្នា:</strong> អ្នកមានសិទ្ធិទទួលប្រាក់ខែស្មើ ឬច្រើនជាងជនជាតិជប៉ុនដែលធ្វើការងារដូចគ្នា</li>
+            <li><strong>ច្បាប់ឈប់សម្រាកមានប្រាក់ខែ:</strong> បន្ទាប់ពីធ្វើការ ៦ ខែឡើង ហើយមកធ្វើការ ៨០% ឡើង អ្នកទទួលបានច្បាប់ឈប់សម្រាកមានប្រាក់ខែ</li>
+            <li><strong>ប្រាក់បន្ថែមម៉ោង:</strong> ការងារក្រៅម៉ោងត្រូវបានបង់ប្រាក់បន្ថែម (២៥% ឡើង)</li>
+            <li><strong>ធានារ៉ាប់រងសង្គម:</strong> អ្នកមានសិទ្ធិចុះឈ្មោះធានារ៉ាប់រងសុខភាព ប្រាក់សោធន ធានារ៉ាប់រងគ្មានការងារ និងធានារ៉ាប់រងគ្រោះថ្នាក់ការងារ</li>
+            <li><strong>សេរីភាពក្នុងការប្តូរការងារ:</strong> អ្នកអាចប្តូរការងារក្នុងវិស័យដូចគ្នា (ក្រុមហ៊ុនមិនអាចរារាំងអ្នកបានទេ)</li>
+            <li><strong>សិទ្ធិក្នុងការពិគ្រោះ:</strong> ពេលមានបញ្ហា អ្នកអាចពិគ្រោះជាមួយអង្គការជំនួយ ការិយាល័យត្រួតពិនិត្យការងារ មជ្ឈមណ្ឌលប្រឹក្សាជនបរទេស</li>
+            <li><strong>ការគ្រប់គ្រងលិខិតឆ្លងដែនដោយខ្លួនឯង:</strong> ការដែលក្រុមហ៊ុនរក្សាលិខិតឆ្លងដែន ឬកាតស្នាក់នៅរបស់អ្នក គឺខុសច្បាប់</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="for-worker">
+    <div class="card warning">
+      <h3><span class="badge badge-worker">本人向け</span> あなたの義務 / កាតព្វកិច្ចរបស់អ្នក</h3>
+      <div class="bi">
+        <div class="ja">
+          <ul>
+            <li><strong>在留カードの携帯：</strong>常に在留カードを持ち歩いてください</li>
+            <li><strong>届出の義務：</strong>住所変更・勤務先変更は14日以内に届出が必要です</li>
+            <li><strong>在留期間の更新：</strong>期限前に必ず更新手続きをしてください</li>
+            <li><strong>法令遵守：</strong>日本の法律を守ること。交通法規は特に重要です</li>
+            <li><strong>税金・社会保険料の支払い：</strong>正しく納付する義務があります</li>
+            <li><strong>資格外活動の禁止：</strong>許可された業務以外の仕事はできません</li>
+          </ul>
+        </div>
+        <div class="km">
+          <ul>
+            <li><strong>ការយកកាតស្នាក់នៅ:</strong> សូមយកកាតស្នាក់នៅជាមួយអ្នកជានិច្ច</li>
+            <li><strong>កាតព្វកិច្ចក្នុងការជូនដំណឹង:</strong> ការផ្លាស់ប្តូរអាសយដ្ឋាន / កន្លែងធ្វើការត្រូវជូនដំណឹងក្នុងរយៈពេល ១៤ ថ្ងៃ</li>
+            <li><strong>ការធ្វើបច្ចុប្បន្នភាពរយៈពេលស្នាក់នៅ:</strong> សូមធ្វើនីតិវិធីធ្វើបច្ចុប្បន្នភាពមុនផុតកំណត់</li>
+            <li><strong>ការគោរពច្បាប់:</strong> គោរពច្បាប់ជប៉ុន។ ច្បាប់ចរាចរណ៍គឺសំខាន់ជាពិសេស</li>
+            <li><strong>ការបង់ពន្ធ និងធានារ៉ាប់រង:</strong> អ្នកមានកាតព្វកិច្ចបង់ឱ្យបានត្រឹមត្រូវ</li>
+            <li><strong>ការហាមឃាត់សកម្មភាពក្រៅវិស័យ:</strong> មិនអាចធ្វើការក្រៅពីការងារដែលបានអនុញ្ញាតទេ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="for-company">
+    <div class="card">
+      <h3><span class="badge badge-company">企業向け</span> コンプライアンス上の注意点</h3>
+      <ul>
+        <li><strong>パスポート・在留カードの預かり禁止：</strong>労働基準法違反および入管法違反に該当。発覚すれば受入れ停止のリスク</li>
+        <li><strong>同等報酬の確保：</strong>日本人と同等以上の報酬であることを客観的に説明できること</li>
+        <li><strong>転職妨害の禁止：</strong>「辞めたら帰国させる」等の脅迫は違法。転職は本人の権利</li>
+        <li><strong>36協定の遵守：</strong>ドライバーの時間外労働上限（年960時間）の遵守。2024年問題に留意</li>
+        <li><strong>保証金・違約金の禁止：</strong>本人や家族から保証金を徴収すること、契約不履行の違約金を設定することは禁止</li>
+        <li><strong>定期届出：</strong>四半期ごとの受入れ状況届出を入管庁に提出</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TROUBLE ===================== -->
+<div class="section" id="sec-trouble">
+  <div class="card">
+    <h2>🆘 トラブル対応 / ការដោះស្រាយបញ្ហា</h2>
+  </div>
+
+  <div class="emergency-box">
+    <h3>🚨 緊急連絡先 / លេខទូរស័ព្ទបន្ទាន់</h3>
+    <div class="emergency-item">
+      <div class="emergency-icon">🚒</div>
+      <div>
+        <strong>119</strong> — 救急車・消防 / រថយន្តសង្គ្រោះបន្ទាន់ / ពន្លត់អគ្គិភ័យ<br>
+        <small>火事、急病、大けがの時 / ពេលមានអគ្គីភ័យ ជំងឺធ្ងន់ របួសធ្ងន់</small>
+      </div>
+    </div>
+    <div class="emergency-item">
+      <div class="emergency-icon">🚔</div>
+      <div>
+        <strong>110</strong> — 警察 / ប៉ូលីស<br>
+        <small>交通事故、犯罪被害の時 / ពេលមានគ្រោះថ្នាក់ចរាចរណ៍ ឬឧក្រិដ្ឋកម្ម</small>
+      </div>
+    </div>
+    <div class="emergency-item">
+      <div class="emergency-icon">📞</div>
+      <div>
+        <strong>0570-013904</strong> — 外国人総合相談センター<br>
+        <small>在留資格・労働問題の相談（多言語対応）<br>ការពិគ្រោះអំពីស្ថានភាពស្នាក់នៅ និងបញ្ហាការងារ (សេវាភាសាច្រើន)</small>
+      </div>
+    </div>
+    <div class="emergency-item">
+      <div class="emergency-icon">☎️</div>
+      <div>
+        <strong>0120-279-338</strong> — 労働条件相談ほっとライン<br>
+        <small>賃金未払い等の労働問題（無料・多言語）<br>បញ្ហាការងារដូចជាមិនបានបង់ប្រាក់ខែ (ឥតគិតថ្លៃ / ភាសាច្រើន)</small>
+      </div>
+    </div>
+    <div class="emergency-item">
+      <div class="emergency-icon">🏥</div>
+      <div>
+        <strong>#7119</strong> — 救急安心センター<br>
+        <small>病院に行くべきか迷った時 / ពេលមិនប្រាកដថាគួរទៅមន្ទីរពេទ្យឬទេ</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card danger">
+      <h3>交通事故が起きた時 / ពេលមានគ្រោះថ្នាក់ចរាចរណ៍</h3>
+      <div class="bi">
+        <div class="ja">
+          <ol>
+            <li><strong>安全確保：</strong>ハザードランプを点灯、安全な場所に移動</li>
+            <li><strong>けが人の救護：</strong>けが人がいたら119番に電話</li>
+            <li><strong>警察に連絡：</strong>110番に電話（事故証明書が必要）</li>
+            <li><strong>会社に連絡：</strong>運行管理者にすぐ電話</li>
+            <li><strong>相手の情報確認：</strong>名前・連絡先・車のナンバー</li>
+            <li><strong>写真を撮る：</strong>事故現場・車両の損傷を撮影</li>
+          </ol>
+        </div>
+        <div class="km">
+          <ol>
+            <li><strong>ធានាសុវត្ថិភាព:</strong> បើកភ្លើងសញ្ញាគ្រោះថ្នាក់ ផ្លាស់ប្តូរទៅកន្លែងមានសុវត្ថិភាព</li>
+            <li><strong>សង្គ្រោះអ្នករបួស:</strong> ប្រសិនបើមានអ្នករបួស ទូរស័ព្ទទៅ 119</li>
+            <li><strong>ទាក់ទងប៉ូលីស:</strong> ទូរស័ព្ទទៅ 110 (ត្រូវការវិញ្ញាបនបត្រគ្រោះថ្នាក់)</li>
+            <li><strong>ទាក់ទងក្រុមហ៊ុន:</strong> ទូរស័ព្ទទៅអ្នកគ្រប់គ្រងភ្លាម</li>
+            <li><strong>ពិនិត្យព័ត៌មានភាគីម្ខាងទៀត:</strong> ឈ្មោះ លេខទូរស័ព្ទ លេខស្លាកយានយន្ត</li>
+            <li><strong>ថតរូប:</strong> ថតរូបកន្លែងគ្រោះថ្នាក់ និងការខូចខាតរថយន្ត</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="card warning">
+      <h3>職場の悩み / បញ្ហានៅកន្លែងធ្វើការ</h3>
+      <div class="bi">
+        <div class="ja">
+          <p>以下のような問題がある時は、一人で悩まず相談しましょう：</p>
+          <ul>
+            <li>給料が約束と違う</li>
+            <li>長時間働かされている</li>
+            <li>パワハラ・いじめがある</li>
+            <li>危険な仕事を無理にさせられる</li>
+            <li>パスポートを取り上げられた</li>
+            <li>「辞めたら帰国させる」と言われた</li>
+          </ul>
+          <p>→ 登録支援機関・労基署・入管庁に相談できます</p>
+        </div>
+        <div class="km">
+          <p>ពេលមានបញ្ហាដូចខាងក្រោម សូមកុំទប់ទល់ម្នាក់ឯង សូមពិគ្រោះ:</p>
+          <ul>
+            <li>ប្រាក់ខែមិនដូចដែលបានសន្យា</li>
+            <li>ត្រូវបានបង្ខំឱ្យធ្វើការយូរពេក</li>
+            <li>មានការបំពានអំណាច / ការធ្វើបាប</li>
+            <li>ត្រូវបានបង្ខំឱ្យធ្វើការងារគ្រោះថ្នាក់</li>
+            <li>លិខិតឆ្លងដែនត្រូវបានដកហូត</li>
+            <li>ត្រូវបានគំរាមថា "បើឈប់នឹងត្រូវបញ្ជូនមកវិញ"</li>
+          </ul>
+          <p>→ អ្នកអាចពិគ្រោះជាមួយអង្គការជំនួយ ការិយាល័យត្រួតពិនិត្យការងារ ឬអគ្គនាយកដ្ឋានអន្តោប្រវេសន៍</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="for-company">
+    <div class="card">
+      <h3><span class="badge badge-company">企業向け</span> 早期離職を防ぐシグナルと対応</h3>
+      <table class="info-table">
+        <thead><tr><th>シグナル</th><th>考えられる原因</th><th>推奨対応</th></tr></thead>
+        <tbody>
+          <tr><td>遅刻・欠勤の増加</td><td>体調不良、モチベーション低下、生活問題</td><td>面談実施、健康状態の確認</td></tr>
+          <tr><td>同国人とばかり話す</td><td>職場で孤立している</td><td>日本人社員との交流機会を設ける</td></tr>
+          <tr><td>給与明細への質問増加</td><td>給与への不満、送金額の減少</td><td>丁寧な説明、昇給の見通しを伝える</td></tr>
+          <tr><td>SNSで転職情報を見ている</td><td>他社への関心</td><td>キャリアパスの再確認面談</td></tr>
+          <tr><td>休憩中に一人でいる</td><td>職場への不適応、言語の壁</td><td>バディ制度の強化、日本語学習支援</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHECKLIST ===================== -->
+<div class="section" id="sec-checklist">
+  <div class="card">
+    <h2>✅ 定着チェックリスト / បញ្ជីត្រួតពិនិត្យការបន្តការងារ</h2>
+  </div>
+
+  <div class="for-company">
+    <div class="card">
+      <h3><span class="badge badge-company">企業向け</span> 受入れ前チェック</h3>
+      <div class="progress-container">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-pre" style="width: 0%"></div></div>
+        <div class="progress-label" id="prog-pre-label">0 / 10 完了</div>
+      </div>
+      <ul class="checklist" data-progress="prog-pre">
+        <li><div class="check-box"></div><div class="check-text">Gマーク取得の確認（トラックの場合）</div></li>
+        <li><div class="check-box"></div><div class="check-text">特定技能協議会への加入申請</div></li>
+        <li><div class="check-box"></div><div class="check-text">登録支援機関の選定・契約</div></li>
+        <li><div class="check-box"></div><div class="check-text">雇用契約書の作成（母国語翻訳付き）</div></li>
+        <li><div class="check-box"></div><div class="check-text">住居の確保（家具・家電・Wi-Fi）</div></li>
+        <li><div class="check-box"></div><div class="check-text">メンター・バディの選任</div></li>
+        <li><div class="check-box"></div><div class="check-text">多言語マニュアル・案内の準備</div></li>
+        <li><div class="check-box"></div><div class="check-text">社内研修プログラムの策定</div></li>
+        <li><div class="check-box"></div><div class="check-text">日本人社員への異文化理解研修</div></li>
+        <li><div class="check-box"></div><div class="check-text">在留資格認定証明書の申請完了</div></li>
+      </ul>
+    </div>
+
+    <div class="card accent">
+      <h3><span class="badge badge-company">企業向け</span> 入国後1ヶ月チェック</h3>
+      <div class="progress-container">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-1m" style="width: 0%"></div></div>
+        <div class="progress-label" id="prog-1m-label">0 / 8 完了</div>
+      </div>
+      <ul class="checklist" data-progress="prog-1m">
+        <li><div class="check-box"></div><div class="check-text">空港出迎え・住居への案内完了</div></li>
+        <li><div class="check-box"></div><div class="check-text">住民登録・在留カード受取り</div></li>
+        <li><div class="check-box"></div><div class="check-text">銀行口座開設・携帯電話契約</div></li>
+        <li><div class="check-box"></div><div class="check-text">社会保険・税金手続き完了</div></li>
+        <li><div class="check-box"></div><div class="check-text">生活オリエンテーション実施</div></li>
+        <li><div class="check-box"></div><div class="check-text">運転免許の取得・切替え</div></li>
+        <li><div class="check-box"></div><div class="check-text">新任運転者研修の実施</div></li>
+        <li><div class="check-box"></div><div class="check-text">初回面談の実施・記録</div></li>
+      </ul>
+    </div>
+
+    <div class="card success">
+      <h3><span class="badge badge-company">企業向け</span> 定着支援（3ヶ月〜）チェック</h3>
+      <div class="progress-container">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-3m" style="width: 0%"></div></div>
+        <div class="progress-label" id="prog-3m-label">0 / 8 完了</div>
+      </div>
+      <ul class="checklist" data-progress="prog-3m">
+        <li><div class="check-box"></div><div class="check-text">定期面談（3ヶ月ごと）の実施</div></li>
+        <li><div class="check-box"></div><div class="check-text">日本語学習機会の提供</div></li>
+        <li><div class="check-box"></div><div class="check-text">日本人社員との交流イベント実施</div></li>
+        <li><div class="check-box"></div><div class="check-text">キャリアパス面談の実施</div></li>
+        <li><div class="check-box"></div><div class="check-text">スキルアップ研修の計画</div></li>
+        <li><div class="check-box"></div><div class="check-text">地域コミュニティへの参加支援</div></li>
+        <li><div class="check-box"></div><div class="check-text">在留期間更新の準備</div></li>
+        <li><div class="check-box"></div><div class="check-text">入管庁への定期届出完了</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="for-worker">
+    <div class="card success">
+      <h3><span class="badge badge-worker">本人向け</span> やることリスト / បញ្ជីអ្វីដែលត្រូវធ្វើ</h3>
+      <div class="progress-container">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-worker" style="width: 0%"></div></div>
+        <div class="progress-label" id="prog-worker-label">0 / 10 完了</div>
+      </div>
+      <ul class="checklist" data-progress="prog-worker">
+        <li><div class="check-box"></div><div class="check-text">住民登録をした / បានចុះឈ្មោះស្នាក់នៅ</div></li>
+        <li><div class="check-box"></div><div class="check-text">在留カードを受け取った / បានទទួលកាតស្នាក់នៅ</div></li>
+        <li><div class="check-box"></div><div class="check-text">銀行口座を作った / បានបើកគណនីធនាគារ</div></li>
+        <li><div class="check-box"></div><div class="check-text">携帯電話を契約した / បានចុះកិច្ចសន្យាទូរស័ព្ទ</div></li>
+        <li><div class="check-box"></div><div class="check-text">健康保険証を受け取った / បានទទួលកាតធានារ៉ាប់រងសុខភាព</div></li>
+        <li><div class="check-box"></div><div class="check-text">運転免許を取得した / បានទទួលបណ្ណបើកបរ</div></li>
+        <li><div class="check-box"></div><div class="check-text">避難場所を確認した / បានពិនិត្យកន្លែងជម្រក</div></li>
+        <li><div class="check-box"></div><div class="check-text">近くの病院を確認した / បានពិនិត្យមន្ទីរពេទ្យនៅជិត</div></li>
+        <li><div class="check-box"></div><div class="check-text">ゴミの出し方を覚えた / បានរៀនវិធីបោះសំរាម</div></li>
+        <li><div class="check-box"></div><div class="check-text">緊急連絡先を保存した / បានរក្សាទុកលេខទូរស័ព្ទបន្ទាន់</div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FAQ ===================== -->
+<div class="section" id="sec-faq">
+  <div class="card">
+    <h2>❓ よくある質問 / សំណួរដែលសួរញឹកញាប់</h2>
+    <input class="search-box" id="faqSearch" type="text" placeholder="🔍 キーワードで検索 / ស្វែងរកតាមពាក្យគន្លឹះ">
+
+    <div class="for-worker">
+      <h3>本人向け / សម្រាប់បុគ្គលិក</h3>
+      <div class="faq-item">
+        <div class="faq-q">給料日はいつですか？ / ថ្ងៃបើកប្រាក់ខែគឺពេលណា?</div>
+        <div class="faq-a">会社によって異なりますが、毎月25日〜末日が一般的です。入社時に確認しましょう。<br><span style="color:var(--km-accent)">វាខុសគ្នាតាមក្រុមហ៊ុន ប៉ុន្តែជាទូទៅគឺថ្ងៃទី ២៥ ដល់ថ្ងៃចុងខែ។ សូមពិនិត្យពេលចូលធ្វើការ។</span></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">病気で休みたい時はどうすれば？ / ពេលចង់ឈប់សម្រាកព្រោះឈឺ?</div>
+        <div class="faq-a">できるだけ早く会社に電話してください。有給休暇がある場合は使えます。長期の場合は診断書が必要です。<br><span style="color:var(--km-accent)">សូមទូរស័ព្ទទៅក្រុមហ៊ុនឱ្យបានឆាប់។ អ្នកអាចប្រើច្បាប់ឈប់សម្រាកមានប្រាក់ខែ។ ប្រសិនបើយូរត្រូវការវិញ្ញាបនបត្រវេជ្ជបណ្ឌិត។</span></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">母国に帰りたい時はどうすれば？ / ពេលចង់ត្រឡប់ទៅស្រុកកំណើត?</div>
+        <div class="faq-a">有給休暇を使って一時帰国できます。みなし再入国許可（1年以内）で再入国可能です。必ず事前に会社に相談してください。<br><span style="color:var(--km-accent)">អ្នកអាចត្រឡប់ទៅផ្ទះជាបណ្ដោះអាសន្នដោយប្រើច្បាប់ឈប់សម្រាកមានប្រាក់ខែ។ អ្នកអាចចូលមកវិញដោយការអនុញ្ញាតចូលប្រទេសវិញ (ក្នុងរយៈពេល ១ ឆ្នាំ)។ សូមពិគ្រោះជាមួយក្រុមហ៊ុនជាមុន។</span></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">転職はできますか？ / អាចប្តូរការងារបានទេ?</div>
+        <div class="faq-a">はい、同じ自動車運送業分野内であれば転職可能です。ただし在留資格変更の手続きが必要になる場合があります。<br><span style="color:var(--km-accent)">បាទ/ចាស អ្នកអាចប្តូរការងារក្នុងវិស័យដឹកជញ្ជូនដោយរថយន្តដូចគ្នា។ ប៉ុន្តែអ្នកប្រហែលត្រូវការនីតិវិធីផ្លាស់ប្តូរស្ថានភាពស្នាក់នៅ។</span></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">交通違反をしたらどうなりますか？ / ប្រសិនបើប្រព្រឹត្តិល្មើសចរាចរណ៍?</div>
+        <div class="faq-a">罰金・減点の対象です。重大な違反（飲酒運転等）は免許取消＋在留資格への影響もあります。安全運転を心がけましょう。<br><span style="color:var(--km-accent)">ជាកម្មវត្ថុនៃការពិន័យ និងការដកពិន្ទុ។ ការល្មើសធ្ងន់ (ដូចជាបើកបរក្រោមឥទ្ធិពលស្រា) អាចនាំឱ្យដកបណ្ណបើកបរ និងប៉ះពាល់ដល់ស្ថានភាពស្នាក់នៅ។ សូមបើកបរដោយសុវត្ថិភាព។</span></div>
+      </div>
+    </div>
+
+    <div class="for-company">
+      <h3>企業向け</h3>
+      <div class="faq-item">
+        <div class="faq-q">受入れコストはどのくらいかかりますか？</div>
+        <div class="faq-a">主なコストは、送出機関手数料（10〜30万円）、登録支援機関委託費（月2〜4万円/人）、住居準備費用、渡航費の一部負担等です。初年度は1人あたり100〜200万円程度を見込んでおくとよいでしょう。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">日本語力が不足している場合は？</div>
+        <div class="faq-a">業務上必要な「運転用語」「安全用語」に絞った社内研修を実施しましょう。翻訳アプリの活用も有効です。地域の日本語教室（ボランティア）の案内も定着支援の一環として効果的です。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">カンボジア人特有の文化的配慮は？</div>
+        <div class="faq-a">カンボジアは上座部仏教の国で、僧侶や年長者への敬意が重要です。頭を触ることは失礼にあたります。また、プチュム・バン（お盆）等の宗教行事の際は帰国希望が出ることがあるので、事前に休暇計画を相談しておきましょう。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">特定技能2号への移行は可能ですか？</div>
+        <div class="faq-a">自動車運送業分野の特定技能2号については、制度設計が進行中です。2号が認められれば、在留期間の制限なし・家族帯同が可能になります。最新情報は出入国在留管理庁のサイトをご確認ください。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main-container -->
+
+<!-- FAB: Back to top -->
+<button class="fab" id="fabTop" title="トップに戻る">↑</button>
+
+<footer style="text-align: center; padding: 24px; color: var(--text-light); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 40px;">
+  外国人ドライバーハンドブック v1.0 — 特定技能1号（自動車運送業）<br>
+  សៀវភៅដៃអ្នកបើកបរបរទេស<br>
+  作成：株式会社教習所サポート / 株式会社外国人ドライバー支援機構<br>
+  最終更新：2026年4月
+</footer>
+
+<script>
+/* =============================================
+   DIRECT LISTENERS — 各要素に直接イベント付与
+   iOS Safari / Chrome / Firefox / Android 完全対応
+   ============================================= */
+
+// --- Polyfills ---
+if (!Element.prototype.matches) {
+  Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+}
+if (!Element.prototype.closest) {
+  Element.prototype.closest = function(s) {
+    var el = this;
+    do { if (el.matches(s)) return el; el = el.parentElement; } while (el);
+    return null;
+  };
+}
+
+// --- Helpers ---
+function removeClassByPrefix(el, prefix) {
+  var c = el.className.split(/\s+/), k = [];
+  for (var i = 0; i < c.length; i++) { if (c[i].indexOf(prefix) !== 0) k.push(c[i]); }
+  el.className = k.join(' ');
+}
+
+function addTap(el, handler) {
+  // Attach both touchend and click. Prevent double-fire.
+  var fired = false;
+  el.addEventListener('touchend', function(e) {
+    e.preventDefault();
+    if (!fired) { fired = true; handler(e); setTimeout(function(){ fired = false; }, 300); }
+  }, false);
+  el.addEventListener('click', function(e) {
+    e.preventDefault();
+    if (!fired) { fired = true; handler(e); setTimeout(function(){ fired = false; }, 300); }
+  }, false);
+}
+
+// ======================
+// 1) NAVIGATION
+// ======================
+(function() {
+  var navItems = document.querySelectorAll('.nav-item');
+  var sections = document.querySelectorAll('.section');
+  for (var i = 0; i < navItems.length; i++) {
+    (function(item) {
+      addTap(item, function() {
+        for (var j = 0; j < navItems.length; j++) navItems[j].classList.remove('active');
+        for (var k = 0; k < sections.length; k++) sections[k].classList.remove('active');
+        item.classList.add('active');
+        var sec = document.getElementById('sec-' + item.getAttribute('data-section'));
+        if (sec) sec.classList.add('active');
+        window.scrollTo(0, 0);
+        try { item.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch(err) {}
+      });
+    })(navItems[i]);
+  }
+})();
+
+// ======================
+// 2) LANGUAGE BUTTONS
+// ======================
+(function() {
+  var btns = document.querySelectorAll('.lang-btn');
+  for (var i = 0; i < btns.length; i++) {
+    (function(btn) {
+      addTap(btn, function() {
+        removeClassByPrefix(document.body, 'lang-');
+        document.body.classList.add('lang-' + btn.getAttribute('data-lang'));
+        for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+        btn.classList.add('active');
+      });
+    })(btns[i]);
+  }
+})();
+
+// ======================
+// 3) MODE BUTTONS
+// ======================
+(function() {
+  var btns = document.querySelectorAll('.mode-btn');
+  for (var i = 0; i < btns.length; i++) {
+    (function(btn) {
+      addTap(btn, function() {
+        removeClassByPrefix(document.body, 'mode-');
+        var mode = btn.getAttribute('data-mode');
+        if (mode !== 'all') document.body.classList.add('mode-' + mode);
+        for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+        btn.classList.add('active');
+      });
+    })(btns[i]);
+  }
+})();
+
+// ======================
+// 4) SUB TABS
+// ======================
+(function() {
+  var tabs = document.querySelectorAll('.sub-tab');
+  for (var i = 0; i < tabs.length; i++) {
+    (function(tab) {
+      addTap(tab, function() {
+        // Clear siblings
+        var parent = tab.parentElement;
+        if (parent) {
+          var siblings = parent.querySelectorAll('.sub-tab');
+          for (var a = 0; a < siblings.length; a++) siblings[a].classList.remove('active');
+        }
+        tab.classList.add('active');
+        // Clear sub-content in section
+        var sec = tab.closest('.section');
+        if (!sec) sec = document.body;
+        var contents = sec.querySelectorAll('.sub-content');
+        for (var b = 0; b < contents.length; b++) contents[b].classList.remove('active');
+        var target = document.getElementById(tab.getAttribute('data-tab'));
+        if (target) target.classList.add('active');
+      });
+    })(tabs[i]);
+  }
+})();
+
+// ======================
+// 5) CHECKLIST ITEMS
+// ======================
+(function() {
+  var items = document.querySelectorAll('.checklist li');
+  for (var i = 0; i < items.length; i++) {
+    (function(li) {
+      addTap(li, function() {
+        li.classList.toggle('checked');
+        var checklist = li.closest('.checklist');
+        if (!checklist) return;
+        var total = checklist.querySelectorAll('li').length;
+        var checked = checklist.querySelectorAll('li.checked').length;
+        var progId = checklist.getAttribute('data-progress');
+        if (progId) {
+          var fill = document.getElementById(progId);
+          var label = document.getElementById(progId + '-label');
+          if (fill) fill.style.width = (checked / total * 100) + '%';
+          if (label) label.textContent = checked + ' / ' + total + ' 完了';
+        }
+      });
+    })(items[i]);
+  }
+})();
+
+// ======================
+// 6) FAQ ITEMS
+// ======================
+(function() {
+  var faqs = document.querySelectorAll('.faq-q');
+  for (var i = 0; i < faqs.length; i++) {
+    (function(q) {
+      addTap(q, function() {
+        var item = q.closest('.faq-item') || q.parentElement;
+        if (item) item.classList.toggle('open');
+      });
+    })(faqs[i]);
+  }
+})();
+
+// ======================
+// 7) FAB (back to top)
+// ======================
+(function() {
+  var fab = document.getElementById('fabTop');
+  if (fab) {
+    addTap(fab, function() { window.scrollTo(0, 0); });
+  }
+})();
+
+// ======================
+// 8) FAQ SEARCH
+// ======================
+(function() {
+  var search = document.getElementById('faqSearch');
+  if (search) {
+    search.addEventListener('input', function() {
+      var q = (this.value || '').toLowerCase();
+      var items = document.querySelectorAll('.faq-item');
+      for (var i = 0; i < items.length; i++) {
+        items[i].style.display = (items[i].textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+      }
+    }, false);
+  }
+})();
+
+// ======================
+// iOS viewport fix
+// ======================
+(function() {
+  function setVH() {
+    document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+  }
+  setVH();
+  window.addEventListener('resize', setVH, false);
+})();
+</script>
+</body>
+</html>
